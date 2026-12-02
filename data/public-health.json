@@ -1,7 +1,37 @@
 {
-  "generated_at": "2026-12-01T01:53:49Z",
+  "generated_at": "2026-12-02T02:11:52Z",
   "notice": "Country, regional and available local public-health signals are aggregated from official sources. Absence of a matched item does not mean absence of disease. Geographic precision is always shown.",
   "items": [
+    {
+      "id": "hpsc-monitoring-community-hiv-testing-in-ireland-2025",
+      "source": "HPSC",
+      "source_kind": "national_surveillance",
+      "title": "Monitoring Community HIV Testing in Ireland, 2025",
+      "published_at": "2026-12-01T00:00:00Z",
+      "url": "https://file.hpsc.ie/uploads/hivandaids/annualreports/1796123153.pdf",
+      "countries": [
+        "IE"
+      ],
+      "regions": [],
+      "geographic_precision": "Ireland national/report-specific surveillance",
+      "importance": "info",
+      "summary": "Official HPSC surveillance publication. Open the source for disease-specific geography, methods and interpretation."
+    },
+    {
+      "id": "hpsc-hiv-community-testing-in-ireland-2025",
+      "source": "HPSC",
+      "source_kind": "national_surveillance",
+      "title": "HIV Community Testing in Ireland, 2025",
+      "published_at": "2026-12-01T00:00:00Z",
+      "url": "https://file.hpsc.ie/uploads/hivandaids/annualreports/1796123030.pdf",
+      "countries": [
+        "IE"
+      ],
+      "regions": [],
+      "geographic_precision": "Ireland national/report-specific surveillance",
+      "importance": "info",
+      "summary": "Official HPSC surveillance publication. Open the source for disease-specific geography, methods and interpretation."
+    },
     {
       "id": "hpsc-sari-surveillance-report-week-47-2026",
       "source": "HPSC",

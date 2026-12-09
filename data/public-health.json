@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T18:13:34Z",
+  "generated_at": "2026-12-09T03:42:55Z",
   "notice": "Country, regional and available local public-health signals are aggregated from official sources. Absence of a matched item does not mean absence of disease. Geographic precision is always shown.",
   "items": [
     {
@@ -417,21 +417,6 @@
       "title": "Health Service Executive Health Protection Strategy 2022-2027 Year Four Implementation Report Year Four Implementation Report",
       "published_at": "2026-10-12T00:00:00Z",
       "url": "https://file.hpsc.ie/uploads/healthprotection/annualreports/1791790485.pdf",
-      "countries": [
-        "IE"
-      ],
-      "regions": [],
-      "geographic_precision": "Ireland national/report-specific surveillance",
-      "importance": "info",
-      "summary": "Official HPSC surveillance publication. Open the source for disease-specific geography, methods and interpretation."
-    },
-    {
-      "id": "hpsc-health-protection-strategy-2022-2027-year-4-implementation-report",
-      "source": "HPSC",
-      "source_kind": "national_surveillance",
-      "title": "Health Protection Strategy 2022-2027 Year 4 Implementation Report",
-      "published_at": "2026-10-10T00:00:00Z",
-      "url": "https://file.hpsc.ie/uploads/emergencyplanning/annualreports/1791651981.pdf",
       "countries": [
         "IE"
       ],

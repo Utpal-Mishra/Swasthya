@@ -1,3 +1,5 @@
+> Note (December 2026): this is the long-term reference architecture. The current product is a static site with scheduled fetchers, scoped to Ireland; see `docs/deployment.md`.
+
 # Swasthya architecture
 
 ## 1. Architectural intent
@@ -87,7 +89,6 @@ Provenance and audit record
 The client layer may include:
 
 - GitHub Pages public dashboard
-- Streamlit internal or experimental dashboard
 - Future progressive web application
 - Future mobile or partner interfaces
 
@@ -220,7 +221,6 @@ Notifications are a later-phase component. They should be sent only when:
 | Layer | Initial option | Notes |
 |---|---|---|
 | Static client | HTML, CSS, JavaScript | Current GitHub Pages MVP |
-| Experimental client | Streamlit | Suitable for rapid internal iteration |
 | API service | FastAPI | Typed Python endpoints and validation |
 | Validation | Pydantic | Canonical schemas and provider validation |
 | Scheduled ingestion | GitHub Actions initially; managed scheduler later | Suitable for low-frequency public feeds at MVP stage |

@@ -9,13 +9,14 @@ on:
     paths:
       - "scripts/fetch_public_health.py"
       - "scripts/fetch_hpsc_wastewater.py"
-      - "scripts/fetch_us_wastewater.py"
-      - "scripts/fetch_ukhsa.py"
-      - "data/country-health-providers.json"
+      - "scripts/source_status.py"
+      - "scripts/check_source_health.py"
+      - "data/freshness-rules.json"
       - ".github/workflows/update-public-health.yml"
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: public-health-cache
@@ -32,37 +33,78 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
 
       - name: Install feed dependencies
-        run: pip install requests beautifulsoup4 feedparser pycountry
+        run: pip install -r requirements.txt
 
-      - name: Fetch WHO, ECDC and HPSC intelligence
+      - name: Fetch WHO, ECDC and HPSC reports
         run: python scripts/fetch_public_health.py
 
-      - name: Fetch HPSC catchment wastewater intelligence
+      - name: Fetch HPSC catchment wastewater results
         run: python scripts/fetch_hpsc_wastewater.py
-
-      - name: Fetch CDC NWSS county wastewater intelligence
-        run: python scripts/fetch_us_wastewater.py
-
-      - name: Fetch UKHSA respiratory surveillance
-        run: python scripts/fetch_ukhsa.py
 
       - name: Validate generated JSON
         run: |
-          python -m json.tool data/public-health.json >/dev/null
-          python -m json.tool data/ie-wastewater.json >/dev/null
-          python -m json.tool data/us-wastewater.json >/dev/null
-          python -m json.tool data/ukhsa-health.json >/dev/null
+          for f in data/public-health.json data/ie-wastewater.json data/source-status.json; do
+            python -m json.tool "$f" > /dev/null
+          done
 
-      - name: Commit material cache changes
+      - name: Commit data and source status
         run: |
-          if git diff --quiet -- data/public-health.json data/ie-wastewater.json data/us-wastewater.json data/ukhsa-health.json; then
-            echo "No public-health changes detected."
+          if git diff --quiet -- data/; then
+            echo "No data changes."
             exit 0
           fi
           git config user.name "swasthya-data-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/public-health.json data/ie-wastewater.json data/us-wastewater.json data/ukhsa-health.json
+          git add data/public-health.json data/ie-wastewater.json data/source-status.json
           git commit -m "chore: refresh public-health intelligence"
+          git pull --rebase --autostash origin main
           git push
+
+      # Runs after the commit so good data still ships when one source is down.
+      # A failing source turns this job red (GitHub emails the owner); a stale
+      # source opens or updates a "Data source health" issue.
+      - name: Check source health
+        id: health
+        run: |
+          set +e
+          python scripts/check_source_health.py --report source-health.md
+          code=$?
+          cat source-health.md >> "$GITHUB_STEP_SUMMARY"
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          if grep -qE '(stale|failing) \|' source-health.md; then echo "problems=true" >> "$GITHUB_OUTPUT"; else echo "problems=false" >> "$GITHUB_OUTPUT"; fi
+          exit 0
+
+      - name: Track source health in an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBLEMS: ${{ steps.health.outputs.problems }}
+        run: |
+          title="Data source health"
+          number=$(gh api "repos/${GITHUB_REPOSITORY}/issues?state=open&labels=source-health&per_page=1" --jq '.[0].number // empty')
+          body="$(printf 'Automated check from the scheduled refresh ([run](%s/%s/actions/runs/%s)).\n\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"; cat source-health.md)"
+          if [ "$PROBLEMS" = "true" ]; then
+            if [ -z "$number" ]; then
+              gh api "repos/${GITHUB_REPOSITORY}/labels" -f name=source-health -f color=e5b85c -f description="Automated data-source health tracking" >/dev/null 2>&1 || true
+              gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="$title" -f body="$body" -f 'labels[]=source-health' --jq '.html_url'
+            else
+              # Refresh the issue body every run; comment only when a source changes state.
+              old_sig=$(gh api "repos/${GITHUB_REPOSITORY}/issues/$number" --jq '.body' | grep '^| ' | cut -d'|' -f2,3)
+              new_sig=$(grep '^| ' source-health.md | cut -d'|' -f2,3)
+              gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/$number" -f body="$body" >/dev/null
+              if [ "$old_sig" != "$new_sig" ]; then
+                gh api "repos/${GITHUB_REPOSITORY}/issues/$number/comments" -f body="Source health changed:"$'\n\n'"$(cat source-health.md)" >/dev/null
+              fi
+            fi
+          elif [ -n "$number" ]; then
+            gh api "repos/${GITHUB_REPOSITORY}/issues/$number/comments" -f body="All sources are healthy again."$'\n\n'"$(cat source-health.md)" >/dev/null
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/$number" -f state=closed >/dev/null
+          fi
+
+      - name: Fail loudly if a source is failing
+        if: steps.health.outputs.exit_code != '0'
+        run: |
+          echo "::error::At least one official source is failing. See the job summary."
+          exit 1

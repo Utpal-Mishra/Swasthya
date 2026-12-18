@@ -15,46 +15,33 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate JavaScript syntax
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Check JavaScript syntax
         run: |
+          node --check signals.js
           node --check app.js
-          node --check proximity-health.js
-          node --check dashboard.js
-          node --check wearable-bridge.js
 
-      - name: Validate Python syntax
+      - name: Freshness and matching tests (JavaScript)
+        run: node --test tests/*.test.js
+
+      - name: Fetcher, freshness and source-health tests (Python)
+        run: python -m pytest -q tests
+
+      - name: Site build contains only public files
         run: |
-          python -m py_compile scripts/fetch_public_health.py
-          python -m py_compile scripts/fetch_hpsc_wastewater.py
-          python -m py_compile scripts/fetch_us_wastewater.py
-          python -m py_compile scripts/fetch_ukhsa.py
-
-      - name: Validate public JSON
-        run: |
-          python -m json.tool data/public-health.json > /dev/null
-          python -m json.tool data/ie-wastewater.json > /dev/null
-          python -m json.tool data/us-wastewater.json > /dev/null
-          python -m json.tool data/ukhsa-health.json > /dev/null
-          python -m json.tool data/country-health-providers.json > /dev/null
-          python -m json.tool docs/wearable-summary.schema.json > /dev/null
-          python -m json.tool examples/wearable-snapshot.example.json > /dev/null
-
-  android-companion:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-
-      - name: Set up Gradle 8.13
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.13"
-
-      - name: Compile Android companion
-        run: gradle -p android/health-connect-companion :app:assembleDebug --stacktrace
+          bash scripts/build_site.sh _site
+          test ! -e _site/archive && test ! -e _site/scripts && test ! -e _site/.github
+          for f in index.html app.js signals.js data/public-health.json data/source-status.json; do test -s "_site/$f"; done

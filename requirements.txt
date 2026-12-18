@@ -1,4 +1,5 @@
-streamlit>=1.36,<2.0
-pandas>=2.2,<3.0
-requests>=2.32,<3.0
-pydantic>=2.7,<3.0
+# Dependencies for the scheduled data fetchers in scripts/ (installed by the
+# GitHub Actions workflows). The public site itself is static HTML/JS.
+requests>=2.32,<3
+beautifulsoup4>=4.12,<5
+pycountry>=24.6

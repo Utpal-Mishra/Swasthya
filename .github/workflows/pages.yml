@@ -5,7 +5,7 @@ on:
     branches: ["main"]
   workflow_dispatch:
   workflow_run:
-    workflows: ["Update public-health intelligence"]
+    workflows: ["Update public-health intelligence", "Update Met Éireann warnings"]
     types: [completed]
 
 permissions:
@@ -19,7 +19,9 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    # Deploy after every refresh, even one whose health check failed: the data
+    # that was committed is still the best available, and the site shows which
+    # source is failing.
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -33,10 +35,15 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      # Only the public site is published. Scripts, tests, docs and archive/
+      # stay in the repository and are not served.
+      - name: Build site folder
+        run: bash scripts/build_site.sh _site
+
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment

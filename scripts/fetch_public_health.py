@@ -13,20 +13,20 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin
 
-import feedparser
+import feed_shim
+import source_status
 import pycountry
 import requests
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "public-health.json"
-UA = "Swasthya-public-health-cache/1.1 (+https://github.com/Utpal-Mishra/Swasthya)"
+UA = "Swasthya-public-health-cache/1.2 (+https://github.com/Utpal-Mishra/Swasthya)"
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": UA, "Accept": "application/json,text/html,application/rss+xml,application/xml;q=0.9,*/*;q=0.8"})
 TIMEOUT = 30
 NOTICE = "Country, regional and available local public-health signals are aggregated from official sources. Absence of a matched item does not mean absence of disease. Geographic precision is always shown."
 HPSC_EPI_URL = "https://www.hpsc.ie/epidemiology-reports"
-HPSC_WASTEWATER_ARCHIVE = "https://www.hpsc.ie/a-z/nationalwastewatersurveillanceprogramme/2026wastewatersurveillanceprogrammereports/"
 
 ALIASES = {
     "democratic republic of the congo": "CD",
@@ -76,9 +76,11 @@ def strip_html(value: object) -> str:
     return " ".join(BeautifulSoup(str(value), "html.parser").get_text(" ", strip=True).split())
 
 
-def parse_date(value: object) -> str:
+def parse_date(value: object) -> str | None:
+    """Parse a source date. Returns None rather than inventing "now" when the
+    date is missing or unreadable, so undated items can never look fresh."""
     if not value:
-        return iso_now()
+        return None
     text = str(value).strip()
     text = re.sub(r"(\d{1,2})(st|nd|rd|th)\b", r"\1", text, flags=re.I)
     try:
@@ -106,10 +108,10 @@ def parse_date(value: object) -> str:
             return dt.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
         except ValueError:
             continue
-    return iso_now()
+    return None
 
 
-def age_days(value: str) -> float:
+def age_days(value: str | None) -> float:
     try:
         dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
         if dt.tzinfo is None:
@@ -134,47 +136,54 @@ def get_json(url: str):
     return r.json()
 
 
-def who_items() -> list[dict]:
-    payload = None
-    for url in (
-        "https://www.who.int/api/news/dons",
-        "https://www.who.int/api/hubs/diseaseoutbreaknews",
-        "https://www.who.int/api/news/outbreaks",
-    ):
-        try:
-            payload = get_json(url)
-            if payload:
-                break
-        except Exception as exc:
-            print(f"WHO endpoint failed: {url}: {exc}")
-    if not payload:
-        return []
-    records = payload.get("value", payload if isinstance(payload, list) else [])
+WHO_DON_API = "https://www.who.int/api/hubs/diseaseoutbreaknews"
+WHO_DON_PAGE = "https://www.who.int/emergencies/disease-outbreak-news"
+
+
+def who_items_from_payload(payload: object) -> list[dict]:
+    """Turn a WHO Disease Outbreak News API payload into cache items.
+
+    The older /api/news/dons endpoint now answers 200 with an empty list, which
+    the previous loader treated as success. That is how WHO ingestion went
+    silently missing from September 2026. An empty payload is now an error.
+    """
+    records = payload.get("value") if isinstance(payload, dict) else payload
+    if not isinstance(records, list) or not records:
+        raise ValueError("WHO Disease Outbreak News API returned no records")
     out: list[dict] = []
-    for row in records[:80]:
-        title = strip_html(row.get("Title") or row.get("title") or row.get("Name"))
+    for row in records:
+        title = strip_html(row.get("OverrideTitle") or row.get("Title") or row.get("title"))
         if not title:
             continue
-        summary = strip_html(row.get("Summary") or row.get("Text") or row.get("Description") or row.get("Content"))
-        url = row.get("ItemDefaultUrl") or row.get("Url") or row.get("url") or ""
-        if url and not str(url).startswith("http"):
-            url = urljoin("https://www.who.int", str(url))
-        url_name = row.get("UrlName") or row.get("EventId") or re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
-        countries = extract_countries(f"{title} {summary}")
+        summary = strip_html(row.get("Summary") or row.get("Overview") or row.get("Description"))
+        url_name = str(row.get("UrlName") or row.get("DonId") or "").strip()
+        url = f"{WHO_DON_PAGE}/item/{url_name}" if url_name else WHO_DON_PAGE
+        if not url_name:
+            url_name = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+        countries = extract_countries(title)
         out.append({
             "id": f"who-{url_name}",
             "source": "WHO",
             "source_kind": "global_outbreak",
             "title": title,
-            "published_at": parse_date(row.get("PublicationDate") or row.get("DateCreated") or row.get("LastModified")),
-            "url": url or "https://www.who.int/emergencies/disease-outbreak-news",
+            "published_at": parse_date(row.get("PublicationDateAndTime") or row.get("PublicationDate") or row.get("DateCreated")),
+            "url": url,
             "countries": countries,
             "regions": [],
             "geographic_precision": "country/region as described in the WHO report" if countries else "global or multi-location event",
             "importance": "high" if countries else "moderate",
             "summary": summary[:700] or "WHO Disease Outbreak News item. Open the official report for current situation and guidance.",
         })
+    if not out:
+        raise ValueError("WHO Disease Outbreak News API records had no titles")
     return out
+
+
+def who_items() -> list[dict]:
+    params = {"$orderby": "PublicationDateAndTime desc", "$top": "40"}
+    r = SESSION.get(WHO_DON_API, params=params, timeout=TIMEOUT)
+    r.raise_for_status()
+    return who_items_from_payload(r.json())
 
 
 def ecdc_items() -> list[dict]:
@@ -187,7 +196,7 @@ def ecdc_items() -> list[dict]:
         try:
             r = SESSION.get(url, timeout=TIMEOUT)
             r.raise_for_status()
-            feed = feedparser.loads(r.content)
+            feed = feed_shim.loads(r.content)
         except Exception as exc:
             print(f"ECDC feed failed: {url}: {exc}")
             continue
@@ -247,123 +256,9 @@ def hpsc_items() -> list[dict]:
     return out[:30]
 
 
-def latest_hpsc_wastewater_report() -> tuple[str, str] | None:
-    """Return the newest linked HPSC wastewater report and publication timestamp."""
-    for listing_url in (HPSC_EPI_URL, HPSC_WASTEWATER_ARCHIVE):
-        try:
-            r = SESSION.get(listing_url, timeout=TIMEOUT)
-            r.raise_for_status()
-            soup = BeautifulSoup(r.text, "html.parser")
-        except Exception as exc:
-            print(f"HPSC wastewater listing failed: {listing_url}: {exc}")
-            continue
-
-        candidates: list[tuple[str, str]] = []
-        for row in soup.select("tr"):
-            text = strip_html(row.get_text(" ", strip=True))
-            if "SARS-CoV-2 Wastewater Surveillance Programme" not in text:
-                continue
-            link = row.find("a", href=True)
-            if not link:
-                continue
-            cells = row.find_all(["td", "th"])
-            date_text = strip_html(cells[1].get_text(" ", strip=True)) if len(cells) > 1 else ""
-            candidates.append((urljoin(listing_url, link["href"]), parse_date(date_text)))
-        if candidates:
-            candidates.sort(key=lambda x: x[1], reverse=True)
-            return candidates[0]
-
-        # Archive pages can expose report links outside a table.
-        for link in soup.find_all("a", href=True):
-            text = strip_html(link.get_text(" ", strip=True))
-            if "SARS-CoV-2 Wastewater Surveillance Programme Report" in text:
-                return (urljoin(listing_url, link["href"]), iso_now())
-    return None
-
-
-def wastewater_result_summary(result: str, catchment: str, county: str, sample_date: str) -> str:
-    base = f"HPSC wastewater surveillance for {catchment}, {county}; sample {sample_date}. "
-    result_lower = result.lower()
-    if result_lower == "positive":
-        return base + "SARS-CoV-2 RNA was detected and quantified in the wastewater sample. This is population-level surveillance and cannot identify infected individuals or prove personal exposure."
-    if "weak" in result_lower:
-        return base + "SARS-CoV-2 RNA was detected below the quantification limit. This is population-level surveillance and cannot identify infected individuals or prove personal exposure."
-    if "undetect" in result_lower:
-        return base + "SARS-CoV-2 RNA was below the assay detection limit. HPSC notes this does not prove that the virus is absent from the catchment."
-    return base + f"HPSC reported the sample category as {result}. Open the official report for interpretation and limitations."
-
-
-def hpsc_wastewater_items() -> list[dict]:
-    latest = latest_hpsc_wastewater_report()
-    if not latest:
-        return []
-    report_url, published_at = latest
-    try:
-        r = SESSION.get(report_url, timeout=TIMEOUT)
-        r.raise_for_status()
-        soup = BeautifulSoup(r.text, "html.parser")
-    except Exception as exc:
-        print(f"HPSC wastewater report failed: {report_url}: {exc}")
-        return []
-
-    target_table = None
-    for table in soup.find_all("table"):
-        headers = [strip_html(th.get_text(" ", strip=True)).lower() for th in table.find_all("th")]
-        joined = " | ".join(headers)
-        if "wastewater catchment area" in joined and "result category" in joined:
-            target_table = table
-            break
-    if target_table is None:
-        print(f"No catchment result table found in {report_url}")
-        return []
-
-    report_text = strip_html(soup.get_text(" ", strip=True))
-    week_match = re.search(r"Week\s+(\d+)\s+(20\d{2})", report_text, flags=re.I)
-    report_label = f"week {week_match.group(1)} {week_match.group(2)}" if week_match else "latest report"
-
-    out: list[dict] = []
-    current_county = ""
-    for row in target_table.find_all("tr"):
-        cells = [strip_html(td.get_text(" ", strip=True)) for td in row.find_all("td")]
-        if len(cells) < 5:
-            continue
-        county, catchment, sample_type, sample_date, result = cells[:5]
-        if county:
-            current_county = county
-        county = current_county
-        if not county or not catchment or not result:
-            continue
-        result_lower = result.lower()
-        importance = "moderate" if result_lower == "positive" else "info"
-        slug = re.sub(r"[^a-z0-9]+", "-", f"{report_label}-{county}-{catchment}".lower()).strip("-")
-        out.append({
-            "id": f"hpsc-wastewater-{slug}"[:180],
-            "source": "HPSC",
-            "source_kind": "wastewater_surveillance",
-            "title": f"SARS-CoV-2 wastewater · {catchment}",
-            "published_at": published_at,
-            "sample_date": parse_date(sample_date),
-            "url": report_url,
-            "countries": ["IE"],
-            "regions": [county],
-            "county": county,
-            "catchment": catchment,
-            "result_category": result,
-            "sample_type": sample_type,
-            "disease": "SARS-CoV-2",
-            "geographic_precision": f"Wastewater catchment: {catchment}, County {county}; catchment surveillance, not a patient location or street-level exposure boundary",
-            "importance": importance,
-            "proximity_mode": "catchment_context",
-            "summary": wastewater_result_summary(result, catchment, county, sample_date),
-        })
-    return out
-
-
 def keep_fresh(item: dict) -> bool:
     kind = item.get("source_kind")
-    if kind == "wastewater_surveillance":
-        max_days = 45
-    elif kind == "national_surveillance":
+    if kind == "national_surveillance":
         max_days = 60
     else:
         max_days = 45
@@ -392,20 +287,44 @@ def existing_payload() -> dict:
         return {"generated_at": None, "notice": NOTICE, "items": []}
 
 
+def newest(items: list[dict], field: str = "published_at") -> str | None:
+    values = [str(i.get(field)) for i in items if i.get(field)]
+    return max(values) if values else None
+
+
+LOADERS = (
+    ("who", "WHO Disease Outbreak News", WHO_DON_PAGE, lambda: who_items()),
+    ("ecdc", "ECDC surveillance feeds", "https://www.ecdc.europa.eu/en/rss-feeds", lambda: ecdc_items()),
+    ("hpsc", "HPSC epidemiology reports", HPSC_EPI_URL, lambda: hpsc_items()),
+)
+
+
 def main() -> None:
     fetched: list[dict] = []
-    for loader in (who_items, ecdc_items, hpsc_items, hpsc_wastewater_items):
+    failed: list[str] = []
+    for source_id, label, url, loader in LOADERS:
         try:
-            fetched.extend(loader())
+            items = loader()
+            error = None
         except Exception as exc:
-            print(f"Loader failed: {loader.__name__}: {exc}")
+            items, error = [], f"{type(exc).__name__}: {exc}"[:300]
+        if not items:
+            failed.append(source_id)
+            print(f"::warning title=Swasthya {label}::{error or 'no records returned'}")
+        source_status.record(source_id, label=label, ok=bool(items), count=len(items), latest=newest(items), url=url, error=error)
+        fetched.extend(items)
 
     old = existing_payload()
+    old_items = old.get("items", [])
     items = dedupe(fetched)
-    if not items:
-        items = [item for item in old.get("items", []) if keep_fresh(item)]
+    # Keep the last good items only for sources that failed this run, so one
+    # outage does not wipe the cache, but the failure is still recorded above.
+    for source_id in failed:
+        label = {"who": "WHO", "ecdc": "ECDC", "hpsc": "HPSC"}[source_id]
+        items.extend(i for i in old_items if i.get("source") == label and keep_fresh(i))
+    items = dedupe(items)
 
-    if items == old.get("items", []):
+    if items == old_items:
         print(f"No material public-health change; keeping existing cache with {len(items)} items.")
         return
 

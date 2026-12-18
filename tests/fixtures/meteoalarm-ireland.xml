@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
+  <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+  <link type="application/atom+xml" rel="self" href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland"/>
+  <link type="text/html" rel="alternate" href="https://meteoalarm.org"/>
+  <rights>Copyright © 2026 MeteoAlarm.Org. Licensed under terms equivalent to CC BY 4.0, with additional requirements for redistributing outlined in our Terms and Conditions.</rights>
+  <generator>MeteoAlarm Producer Server</generator>
+  <logo>https://feeds.meteoalarm.org/images/logo.svg</logo>
+  <author>
+    <name>meteoalarm.org</name>
+    <uri>https://meteoalarm.org</uri>
+    <email>meteoalarm@geosphere.at</email>
+  </author>
+  <id>tag:meteoalarm.org,2021-02-19:IE</id>
+  <title>MeteoAlarm - Alerting Europe for Extreme Weather</title>
+  <updated>2026-12-18T22:05:48.239410Z</updated>
+  <entry>
+    <cap:geocode>
+      <valueName>FIPS</valueName>
+      <value>EI27</value>
+    </cap:geocode>
+    <link title="Waterford, Wexford" href="https://meteoalarm.org?geocode=EMMA_ID:IE009" hreflang="en"/>
+    <cap:areaDesc>Waterford, Wexford</cap:areaDesc>
+    <cap:event>Yellow Wind</cap:event>
+    <cap:sent>2026-12-18T19:36:11+00:00</cap:sent>
+    <cap:expires>2026-12-18T23:00:00+00:00</cap:expires>
+    <cap:effective>2026-12-18T19:36:11+00:00</cap:effective>
+    <cap:onset>2026-12-18T19:40:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Future</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Alert</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.1.372.0.261218193611.8a35094d-202b-43bc-98de-7ba773dedb07</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/4729a950-1562-4491-9591-72c54a22e3a5"/>
+    <link title="Ireland" rel="related" href="https://meteoalarm.org?region=IE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-18T19:36:11Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/4729a950-1562-4491-9591-72c54a22e3a5?index_info=0&amp;index_area=0&amp;index_geocode=1</id>
+    <title>Yellow Wind Warning issued for Ireland - Waterford, Wexford</title>
+    <updated>2026-12-18T19:36:11Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>FIPS</valueName>
+      <value>EI30</value>
+    </cap:geocode>
+    <link title="Waterford, Wexford" href="https://meteoalarm.org?geocode=EMMA_ID:IE010" hreflang="en"/>
+    <cap:areaDesc>Waterford, Wexford</cap:areaDesc>
+    <cap:event>Yellow Wind</cap:event>
+    <cap:sent>2026-12-18T19:36:11+00:00</cap:sent>
+    <cap:expires>2026-12-18T23:00:00+00:00</cap:expires>
+    <cap:effective>2026-12-18T19:36:11+00:00</cap:effective>
+    <cap:onset>2026-12-18T19:40:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Future</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Alert</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.1.372.0.261218193611.8a35094d-202b-43bc-98de-7ba773dedb07</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/4729a950-1562-4491-9591-72c54a22e3a5"/>
+    <link title="Ireland" rel="related" href="https://meteoalarm.org?region=IE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-18T19:36:11Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/4729a950-1562-4491-9591-72c54a22e3a5?index_info=0&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Yellow Wind Warning issued for Ireland - Waterford, Wexford</title>
+    <updated>2026-12-18T19:36:11Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>FIPS</valueName>
+      <value>EI27</value>
+    </cap:geocode>
+    <link title="Waterford, Wexford" href="https://meteoalarm.org?geocode=EMMA_ID:IE009" hreflang="en"/>
+    <cap:areaDesc>Waterford, Wexford</cap:areaDesc>
+    <cap:event>Yellow Wind</cap:event>
+    <cap:sent>2026-12-18T19:36:11+00:00</cap:sent>
+    <cap:expires>2026-12-18T23:00:00+00:00</cap:expires>
+    <cap:effective>2026-12-18T19:36:11+00:00</cap:effective>
+    <cap:onset>2026-12-18T19:40:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Future</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Alert</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.1.372.0.261218193611.8a35094d-202b-43bc-98de-7ba773dedb07</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/4729a950-1562-4491-9591-72c54a22e3a5"/>
+    <link title="Ireland" rel="related" href="https://meteoalarm.org?region=IE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-18T19:36:11Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/4729a950-1562-4491-9591-72c54a22e3a5?index_info=0&amp;index_area=0&amp;index_geocode=1</id>
+    <title>Yellow Wind Warning issued for Ireland - Waterford, Wexford</title>
+    <updated>2026-12-18T19:36:11Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>FIPS</valueName>
+      <value>EI06</value>
+    </cap:geocode>
+    <link title="Clare, Donegal, Galway, Kerry, Mayo, Sligo" href="https://meteoalarm.org?geocode=EMMA_ID:IE018" hreflang="en"/>
+    <cap:areaDesc>Clare, Donegal, Galway, Kerry, Mayo, Sligo</cap:areaDesc>
+    <cap:event>Yellow Wind</cap:event>
+    <cap:sent>2026-12-18T10:47:37+00:00</cap:sent>
+    <cap:expires>2026-12-20T05:00:00+00:00</cap:expires>
+    <cap:effective>2026-12-18T10:47:37+00:00</cap:effective>
+    <cap:onset>2026-12-19T17:00:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Future</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Alert</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.1.372.0.261218104737.09171eb7-d414-4872-90ea-9d5404b98463</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/78f3e1c1-40c8-45d5-a709-217c0d6c6060"/>
+    <link title="Ireland" rel="related" href="https://meteoalarm.org?region=IE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-18T10:47:37Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/78f3e1c1-40c8-45d5-a709-217c0d6c6060?index_info=0&amp;index_area=0&amp;index_geocode=5</id>
+    <title>Yellow Wind Warning issued for Ireland - Clare, Donegal, Galway, Kerry, Mayo, Sligo</title>
+    <updated>2026-12-18T10:47:37Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>EMMA_ID</valueName>
+      <value>EI818</value>
+    </cap:geocode>
+    <link title="From Roche's Point to Slyne Head to Fair Head" href="https://meteoalarm.org?geocode=EMMA_ID:EI818" hreflang="en"/>
+    <cap:areaDesc>From Roche's Point to Slyne Head to Fair Head</cap:areaDesc>
+    <cap:event>Yellow Gale</cap:event>
+    <cap:sent>2026-12-17T14:50:50+00:00</cap:sent>
+    <cap:expires>2026-12-19T23:59:00+00:00</cap:expires>
+    <cap:effective>2026-12-17T14:50:50+00:00</cap:effective>
+    <cap:onset>2026-12-19T15:00:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Future</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Alert</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.1.372.0.261217145050.fc78d018-8455-4b4a-bab2-5f7ec6311779</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/4460904a-aaf6-4a9a-8335-10e2cd6685b8"/>
+    <link title="Ireland" rel="related" href="https://meteoalarm.org?region=IE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-17T14:50:50Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/4460904a-aaf6-4a9a-8335-10e2cd6685b8?index_info=0&amp;index_area=0&amp;index_geocode=8</id>
+    <title>Yellow Wind Warning issued for Ireland - From Roche's Point to Slyne Head to Fair Head</title>
+    <updated>2026-12-17T14:50:50Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>EMMA_ID</valueName>
+      <value>EI825</value>
+    </cap:geocode>
+    <link title="All coasts of Ireland and on the Irish Sea" href="https://meteoalarm.org?geocode=EMMA_ID:EI825" hreflang="en"/>
+    <cap:areaDesc>All coasts of Ireland and on the Irish Sea</cap:areaDesc>
+    <cap:event>Yellow Gale</cap:event>
+    <cap:sent>2026-12-17T14:37:10+00:00</cap:sent>
+    <cap:expires>2026-12-19T04:00:00+00:00</cap:expires>
+    <cap:effective>2026-12-17T14:37:10+00:00</cap:effective>
+    <cap:onset>2026-12-18T16:00:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Future</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Alert</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.1.372.0.261217143710.492444f5-676f-4c11-ad54-00e5cbf29522</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/2dadee73-23d3-4d79-b4f3-bbaa143d2e6f"/>
+    <link title="Ireland" rel="related" href="https://meteoalarm.org?region=IE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-17T14:37:10Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/2dadee73-23d3-4d79-b4f3-bbaa143d2e6f?index_info=0&amp;index_area=0&amp;index_geocode=20</id>
+    <title>Yellow Wind Warning issued for Ireland - All coasts of Ireland and on the Irish Sea</title>
+    <updated>2026-12-17T14:37:10Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>EMMA_ID</valueName>
+      <value>EI818</value>
+    </cap:geocode>
+    <link title="From Mizen Head to Valentia to Slyne Head" href="https://meteoalarm.org?geocode=EMMA_ID:EI818" hreflang="en"/>
+    <cap:areaDesc>From Mizen Head to Valentia to Slyne Head</cap:areaDesc>
+    <cap:event>Yellow Gale</cap:event>
+    <cap:sent>2026-12-17T08:37:32+00:00</cap:sent>
+    <cap:expires>2026-12-18T04:00:00+00:00</cap:expires>
+    <cap:effective>2026-12-17T08:37:32+00:00</cap:effective>
+    <cap:onset>2026-12-18T00:01:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Future</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Alert</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.1.372.0.261217083732.5e1873ff-4fc1-401e-ac8f-1a03091bd707</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/a89deeb6-9ccf-441b-b5cc-01750a456395"/>
+    <link title="Ireland" rel="related" href="https://meteoalarm.org?region=IE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-17T08:37:32Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/a89deeb6-9ccf-441b-b5cc-01750a456395?index_info=0&amp;index_area=0&amp;index_geocode=2</id>
+    <title>Yellow Wind Warning issued for Ireland - From Mizen Head to Valentia to Slyne Head</title>
+    <updated>2026-12-17T08:37:32Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>FIPS</valueName>
+      <value>EI11</value>
+    </cap:geocode>
+    <link title="Kerry" href="https://meteoalarm.org?geocode=EMMA_ID:IE008" hreflang="en"/>
+    <cap:areaDesc>Kerry</cap:areaDesc>
+    <cap:event>Yellow Rain</cap:event>
+    <cap:sent>2026-12-16T18:10:30+00:00</cap:sent>
+    <cap:expires>2026-12-17T14:00:00+00:00</cap:expires>
+    <cap:effective>2026-12-16T18:10:30+00:00</cap:effective>
+    <cap:onset>2026-12-17T08:00:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Future</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Alert</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.1.372.0.261216181030.ac56a918-b11a-42fb-a859-293b45768949</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/c99f665e-5f67-4bba-ae5f-ffc0331ec866"/>
+    <link title="Ireland" rel="related" href="https://meteoalarm.org?region=IE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-16T18:10:30Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/c99f665e-5f67-4bba-ae5f-ffc0331ec866?index_info=0&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Yellow Rain Warning issued for Ireland - Kerry</title>
+    <updated>2026-12-16T18:10:30Z</updated>
+  </entry>
+</feed>

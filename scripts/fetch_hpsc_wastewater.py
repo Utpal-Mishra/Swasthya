@@ -15,6 +15,8 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
+import source_status
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "ie-wastewater.json"
 GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search"
@@ -34,9 +36,11 @@ def index_urls() -> list[str]:
     years = [year, year - 1]
     urls: list[str] = []
     for value in years:
+        # HPSC moved its site to /p/ in 2026; the old /a-z/ listing now 404s.
+        # The 2026 page uses a new slug, earlier years keep the legacy one.
         urls.extend([
-            f"https://www.hpsc.ie/a-z/nationalwastewatersurveillanceprogramme/{value}wastewatersurveillanceprogrammereports/",
-            f"https://hpsc.ie/p/nationalwastewatersurveillanceprogramme/wastewater-surveillance-reports-{value}/",
+            f"https://www.hpsc.ie/p/nationalwastewatersurveillanceprogramme/wastewater-surveillance-reports-{value}/",
+            f"https://www.hpsc.ie/p/nationalwastewatersurveillanceprogramme/{value}wastewatersurveillanceprogrammereports/",
         ])
     return urls
 
@@ -213,12 +217,28 @@ def existing_payload() -> dict:
         return {"generated_at": None, "items": []}
 
 
+LISTING_URL = "https://www.hpsc.ie/p/nationalwastewatersurveillanceprogramme/wastewater-surveillance-reports-2026/"
+
+
 def main() -> None:
-    report_url, week, year = discover_latest_report()
-    payload = extract_rows(report_url, week, year)
+    label = "HPSC SARS-CoV-2 wastewater"
     old = existing_payload()
+    try:
+        report_url, week, year = discover_latest_report()
+        payload = extract_rows(report_url, week, year)
+    except Exception as exc:
+        error = f"{type(exc).__name__}: {exc}"[:300]
+        print(f"::warning title=Swasthya {label}::{error}")
+        source_status.record("hpsc_wastewater", label=label, ok=False, count=0, latest=None, url=LISTING_URL, error=error)
+        return
+
+    samples = [i["sample_date"] for i in payload["items"] if i.get("sample_date")]
+    source_status.record(
+        "hpsc_wastewater", label=label, ok=True, count=len(payload["items"]), latest=max(samples) if samples else None,
+        url=LISTING_URL, note=f"Latest HPSC report: week {week} {year}",
+    )
     if stable_payload(old) == stable_payload(payload):
-        print(f"No material Irish wastewater change; keeping {len(payload['items'])} catchments.")
+        print(f"No material Irish wastewater change; keeping {len(payload['items'])} catchments (week {week} {year}).")
         return
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

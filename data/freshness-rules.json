@@ -1,0 +1,18 @@
+{
+  "description": "How old a signal may be before Swasthya stops treating it as current. Shared by the site (signals.js), the source-health check (scripts/check_source_health.py) and the tests. Ages are in days, measured from the date field named here, which is the date the source describes (sample or publication), not when Swasthya fetched it.",
+  "signals": {
+    "wastewater_surveillance": { "date_field": "sample_date", "current_days": 21, "hide_days": 120 },
+    "national_surveillance": { "date_field": "published_at", "current_days": 30, "hide_days": 60 },
+    "global_outbreak": { "date_field": "published_at", "current_days": 30, "hide_days": 45 },
+    "epidemiological_update": { "date_field": "published_at", "current_days": 30, "hide_days": 45 },
+    "regional_surveillance": { "date_field": "published_at", "current_days": 30, "hide_days": 45 },
+    "default": { "date_field": "published_at", "current_days": 30, "hide_days": 45 }
+  },
+  "sources": {
+    "who": { "warn_after_days": 21 },
+    "ecdc": { "warn_after_days": 30 },
+    "hpsc": { "warn_after_days": 21 },
+    "hpsc_wastewater": { "warn_after_days": 21 }
+  },
+  "status_max_age_hours": 18
+}

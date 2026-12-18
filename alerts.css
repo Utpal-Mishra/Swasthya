@@ -1,0 +1,29 @@
+/* Official weather warnings (adapted from PR 18), freshness labels and source health. */
+.weather-warning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.weather-warning-card{background:#091510;border:1px solid var(--line);border-radius:13px;padding:16px;display:flex;flex-direction:column}
+.weather-warning-card.warning-yellow{border-color:#665221}
+.weather-warning-card.warning-orange{border-color:#8a5422;box-shadow:0 0 0 1px rgba(229,184,92,.05)}
+.weather-warning-card.warning-red{border-color:#7e3439;box-shadow:0 0 0 1px rgba(255,125,125,.07)}
+.weather-warning-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.weather-warning-top span{font-size:.6rem;text-transform:uppercase;letter-spacing:.07em;color:var(--amber,#e5b85c);font-weight:800}
+.weather-warning-top small{font-size:.6rem;color:var(--muted);font-weight:850}
+.weather-warning-card h3{font-size:1.05rem;margin:11px 0 7px}
+.weather-warning-card .action{background:#0d2118;border:1px solid #274b38;border-radius:9px;padding:10px;color:#c5d7ce;font-size:.74rem}
+.weather-warning-card.warning-orange .action,.weather-warning-card.warning-red .action{background:#201910;border-color:#55401e}
+.signal-updated{margin:8px 0 0;font-size:.68rem!important;color:#9fb4a9!important}
+.fresh-badge{font-size:.6rem;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.fresh-badge.stale{color:#e5b85c;border-color:#5d4924;background:#241d11}
+.stale-card{opacity:.78;border-style:dashed}
+.stale-note{margin-top:10px!important;padding:8px 10px;border:1px dashed #5d4924;border-radius:9px;color:#e5b85c!important;font-size:.7rem!important}
+.coverage-note{margin:14px 0 0;padding:10px 12px;border:1px dashed #5d4924;border-radius:10px;color:#e5b85c;font-size:.76rem}
+.table-scroll{overflow-x:auto;margin-top:14px}
+.source-table{width:100%;border-collapse:collapse;font-size:.74rem}
+.source-table th,.source-table td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.source-table thead th{font-size:.6rem;text-transform:uppercase;letter-spacing:.07em;color:#71877c}
+.source-table tbody th a{color:var(--ink);text-decoration:none;font-weight:700}
+.source-table td{color:var(--muted)}
+.source-pill{display:inline-block;padding:3px 8px;border-radius:999px;font-size:.62rem;font-weight:850;white-space:nowrap}
+.source-pill.ok{background:#102a1d;color:#7ceca9;border:1px solid rgba(82,217,141,.28)}
+.source-pill.stale{background:#241d11;color:#e5b85c;border:1px solid #5d4924}
+.source-pill.failing{background:#2a1114;color:#ff9b9b;border:1px solid #653036}
+@media(max-width:700px){.weather-warning-grid{grid-template-columns:1fr}}

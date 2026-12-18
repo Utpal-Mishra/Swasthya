@@ -4,7 +4,7 @@ Swasthya should use the finest official geography that can be justified without 
 
 ## Current hierarchy
 
-1. **Local / catchment surveillance** — currently HPSC SARS-CoV-2 wastewater catchments in Ireland and CDC NWSS county/sewershed context in the US.
+1. **Local / catchment surveillance**: HPSC SARS-CoV-2 wastewater catchments in Ireland. (CDC NWSS for the US was archived in December 2026.)
 2. **National surveillance** — competent national public-health authority outputs.
 3. **Regional surveillance** — for example ECDC in the EU/EEA.
 4. **Global outbreak intelligence** — WHO Disease Outbreak News.
@@ -35,3 +35,7 @@ A local disease-surveillance notification should be considered only when:
 ## Future providers
 
 Country-specific finer-grained providers should be added only after review of authority, licence, update cadence, geography and privacy. Where a country does not publish sufficiently local surveillance, Swasthya must fall back to national, regional and WHO sources rather than infer local disease activity.
+
+## Freshness
+
+Wastewater results are judged by **sample date**. A result older than 21 days is shown as STALE and is never used for the headline, alerts or notifications. Limits are in `data/freshness-rules.json`.

@@ -1,5 +1,100 @@
 {
-  "generated_at": null,
+  "generated_at": "2026-12-18T22:26:06Z",
   "source": "Met Éireann warnings via MeteoAlarm / EUMETNET Atom feed",
-  "items": []
+  "source_url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland",
+  "licence": "MeteoAlarm terms, equivalent to CC BY 4.0",
+  "notice": "Official Met Éireann warnings via MeteoAlarm. Each warning keeps its published warning area; a warning for your county is not proof that your exact location is affected.",
+  "items": [
+    {
+      "id": "meteoalarm-ie-1b263c047e355e8c",
+      "source": "Met Éireann via MeteoAlarm",
+      "source_kind": "official_weather_warning",
+      "country_code": "IE",
+      "title": "Yellow Wind Warning issued for Ireland - All coasts of Ireland and on the Irish Sea",
+      "event": "Yellow Gale",
+      "hazard": "Gale",
+      "colour": "yellow",
+      "severity": "moderate",
+      "area": "All coasts of Ireland and on the Irish Sea",
+      "areas": [
+        "All coasts of Ireland",
+        "on the Irish Sea"
+      ],
+      "issued_at": "2026-12-17T14:37:10Z",
+      "onset": "2026-12-18T16:00:00Z",
+      "expires": "2026-12-19T04:00:00Z",
+      "url": "https://www.met.ie/warnings",
+      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/2dadee73-23d3-4d79-b4f3-bbaa143d2e6f",
+      "geographic_precision": "Official warning area: All coasts of Ireland and on the Irish Sea"
+    },
+    {
+      "id": "meteoalarm-ie-64ffea36b712c3a9",
+      "source": "Met Éireann via MeteoAlarm",
+      "source_kind": "official_weather_warning",
+      "country_code": "IE",
+      "title": "Yellow Wind Warning issued for Ireland - Waterford, Wexford",
+      "event": "Yellow Wind",
+      "hazard": "Wind",
+      "colour": "yellow",
+      "severity": "moderate",
+      "area": "Waterford, Wexford",
+      "areas": [
+        "Waterford",
+        "Wexford"
+      ],
+      "issued_at": "2026-12-18T19:36:11Z",
+      "onset": "2026-12-18T19:40:00Z",
+      "expires": "2026-12-18T23:00:00Z",
+      "url": "https://www.met.ie/warnings",
+      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/4729a950-1562-4491-9591-72c54a22e3a5",
+      "geographic_precision": "Official warning area: Waterford, Wexford"
+    },
+    {
+      "id": "meteoalarm-ie-0c78c214050f248c",
+      "source": "Met Éireann via MeteoAlarm",
+      "source_kind": "official_weather_warning",
+      "country_code": "IE",
+      "title": "Yellow Wind Warning issued for Ireland - From Roche's Point to Slyne Head to Fair Head",
+      "event": "Yellow Gale",
+      "hazard": "Gale",
+      "colour": "yellow",
+      "severity": "moderate",
+      "area": "From Roche's Point to Slyne Head to Fair Head",
+      "areas": [
+        "From Roche's Point to Slyne Head to Fair Head"
+      ],
+      "issued_at": "2026-12-17T14:50:50Z",
+      "onset": "2026-12-19T15:00:00Z",
+      "expires": "2026-12-19T23:59:00Z",
+      "url": "https://www.met.ie/warnings",
+      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/4460904a-aaf6-4a9a-8335-10e2cd6685b8",
+      "geographic_precision": "Official warning area: From Roche's Point to Slyne Head to Fair Head"
+    },
+    {
+      "id": "meteoalarm-ie-556ec86e0e5c8e43",
+      "source": "Met Éireann via MeteoAlarm",
+      "source_kind": "official_weather_warning",
+      "country_code": "IE",
+      "title": "Yellow Wind Warning issued for Ireland - Clare, Donegal, Galway, Kerry, Mayo, Sligo",
+      "event": "Yellow Wind",
+      "hazard": "Wind",
+      "colour": "yellow",
+      "severity": "moderate",
+      "area": "Clare, Donegal, Galway, Kerry, Mayo, Sligo",
+      "areas": [
+        "Clare",
+        "Donegal",
+        "Galway",
+        "Kerry",
+        "Mayo",
+        "Sligo"
+      ],
+      "issued_at": "2026-12-18T10:47:37Z",
+      "onset": "2026-12-19T17:00:00Z",
+      "expires": "2026-12-20T05:00:00Z",
+      "url": "https://www.met.ie/warnings",
+      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/78f3e1c1-40c8-45d5-a709-217c0d6c6060",
+      "geographic_precision": "Official warning area: Clare, Donegal, Galway, Kerry, Mayo, Sligo"
+    }
+  ]
 }

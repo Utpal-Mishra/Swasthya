@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T07:45:42Z",
+  "generated_at": "2026-12-19T14:01:47Z",
   "source": "Met Éireann warnings via MeteoAlarm / EUMETNET Atom feed",
   "source_url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland",
   "licence": "MeteoAlarm terms, equivalent to CC BY 4.0",
@@ -27,7 +27,7 @@
       "geographic_precision": "Official warning area: From Roche's Point to Slyne Head to Fair Head"
     },
     {
-      "id": "meteoalarm-ie-556ec86e0e5c8e43",
+      "id": "meteoalarm-ie-ffa26c31cb614b2b",
       "source": "Met Éireann via MeteoAlarm",
       "source_kind": "official_weather_warning",
       "country_code": "IE",
@@ -45,12 +45,34 @@
         "Mayo",
         "Sligo"
       ],
-      "issued_at": "2026-12-18T10:47:37Z",
+      "issued_at": "2026-12-19T08:49:03Z",
       "onset": "2026-12-19T17:00:00Z",
       "expires": "2026-12-20T05:00:00Z",
       "url": "https://www.met.ie/warnings",
-      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/78f3e1c1-40c8-45d5-a709-217c0d6c6060",
+      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/cf3973bc-619b-4317-89f4-06b680c01fc0",
       "geographic_precision": "Official warning area: Clare, Donegal, Galway, Kerry, Mayo, Sligo"
+    },
+    {
+      "id": "meteoalarm-ie-c8522b6f2b51be9c",
+      "source": "Met Éireann via MeteoAlarm",
+      "source_kind": "official_weather_warning",
+      "country_code": "IE",
+      "title": "Yellow Wind Warning issued for Ireland - Cork, Waterford",
+      "event": "Yellow Wind",
+      "hazard": "Wind",
+      "colour": "yellow",
+      "severity": "moderate",
+      "area": "Cork, Waterford",
+      "areas": [
+        "Cork",
+        "Waterford"
+      ],
+      "issued_at": "2026-12-19T08:58:23Z",
+      "onset": "2026-12-19T21:00:00Z",
+      "expires": "2026-12-20T09:00:00Z",
+      "url": "https://www.met.ie/warnings",
+      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/ad600627-f625-4ab8-bdbd-223f7db39bd4",
+      "geographic_precision": "Official warning area: Cork, Waterford"
     },
     {
       "id": "meteoalarm-ie-ba09213b8c985482",

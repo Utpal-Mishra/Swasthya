@@ -1,32 +1,10 @@
 {
-  "generated_at": "2026-12-19T01:59:18Z",
+  "generated_at": "2026-12-19T07:45:42Z",
   "source": "Met Éireann warnings via MeteoAlarm / EUMETNET Atom feed",
   "source_url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland",
   "licence": "MeteoAlarm terms, equivalent to CC BY 4.0",
   "notice": "Official Met Éireann warnings via MeteoAlarm. Each warning keeps its published warning area; a warning for your county is not proof that your exact location is affected.",
   "items": [
-    {
-      "id": "meteoalarm-ie-1b263c047e355e8c",
-      "source": "Met Éireann via MeteoAlarm",
-      "source_kind": "official_weather_warning",
-      "country_code": "IE",
-      "title": "Yellow Wind Warning issued for Ireland - All coasts of Ireland and on the Irish Sea",
-      "event": "Yellow Gale",
-      "hazard": "Gale",
-      "colour": "yellow",
-      "severity": "moderate",
-      "area": "All coasts of Ireland and on the Irish Sea",
-      "areas": [
-        "All coasts of Ireland",
-        "on the Irish Sea"
-      ],
-      "issued_at": "2026-12-17T14:37:10Z",
-      "onset": "2026-12-18T16:00:00Z",
-      "expires": "2026-12-19T04:00:00Z",
-      "url": "https://www.met.ie/warnings",
-      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/2dadee73-23d3-4d79-b4f3-bbaa143d2e6f",
-      "geographic_precision": "Official warning area: All coasts of Ireland and on the Irish Sea"
-    },
     {
       "id": "meteoalarm-ie-0c78c214050f248c",
       "source": "Met Éireann via MeteoAlarm",

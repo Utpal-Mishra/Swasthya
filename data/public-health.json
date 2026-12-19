@@ -1,7 +1,22 @@
 {
-  "generated_at": "2026-12-19T05:02:27Z",
+  "generated_at": "2026-12-19T11:56:37Z",
   "notice": "Country, regional and available local public-health signals are aggregated from official sources. Absence of a matched item does not mean absence of disease. Geographic precision is always shown.",
   "items": [
+    {
+      "id": "who-2026-DON634",
+      "source": "WHO",
+      "source_kind": "global_outbreak",
+      "title": "Nipah virus infection-India",
+      "published_at": "2026-12-19T19:00:00Z",
+      "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON634",
+      "countries": [
+        "IN"
+      ],
+      "regions": [],
+      "geographic_precision": "country/region as described in the WHO report",
+      "importance": "high",
+      "summary": "Cases and deaths of Nipah virus (NiV) infection have been reported for the first time in the Telangana State of India. Between 7 and 17 December 2026, the National International Health Regulations (IHR) Focal Point of India notified WHO of seven laboratory-confirmed cases of NiV infection, including five deaths, in Jagtial and Karimnagar districts, Telangana State. All seven cases were adults and predominantly presented with neurological symptoms. Preliminary investigations suggest a potential common exposure through consumption of locally produced palm wine; the source of infection remains under investigation. National and state health authorities have initiated outbreak investigation, cont"
+    },
     {
       "id": "who-2026-DON633",
       "source": "WHO",

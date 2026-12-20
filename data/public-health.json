@@ -1,7 +1,22 @@
 {
-  "generated_at": "2026-12-20T04:53:07Z",
+  "generated_at": "2026-12-20T21:30:34Z",
   "notice": "Country, regional and available local public-health signals are aggregated from official sources. Absence of a matched item does not mean absence of disease. Geographic precision is always shown.",
   "items": [
+    {
+      "id": "who-2026-DON638",
+      "source": "WHO",
+      "source_kind": "global_outbreak",
+      "title": "Middle East respiratory syndrome (MERS) - China",
+      "published_at": "2026-12-20T16:27:18Z",
+      "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638",
+      "countries": [
+        "CN"
+      ],
+      "regions": [],
+      "geographic_precision": "country/region as described in the WHO report",
+      "importance": "high",
+      "summary": "On 18 December 2026, the National Disease Control and Prevention Administration of China notified the World Health Organization (WHO) of three laboratory-confirmed cases of Middle East respiratory syndrome coronavirus (MERS-CoV) infection, including one death, in Urumqi, Xinjiang, China. All three cases were over 50 years of age and had underlying medical conditions. None were health and care workers. Based on case investigations as of 18 December 2026, China has reported that none of the three cases had a history of international travel or travel outside Urumqi during the 14 days preceding symptom onset, and none reported contact with MERS cases, camels or camel-derived products. Chinese au"
+    },
     {
       "id": "who-2026-DON634",
       "source": "WHO",

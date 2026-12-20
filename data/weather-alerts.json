@@ -1,31 +1,8 @@
 {
-  "generated_at": "2026-12-20T13:11:24Z",
+  "generated_at": "2026-12-20T18:15:47Z",
   "source": "Met Éireann warnings via MeteoAlarm / EUMETNET Atom feed",
   "source_url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland",
   "licence": "MeteoAlarm terms, equivalent to CC BY 4.0",
   "notice": "Official Met Éireann warnings via MeteoAlarm. Each warning keeps its published warning area; a warning for your county is not proof that your exact location is affected.",
-  "items": [
-    {
-      "id": "meteoalarm-ie-d8c42355c323a4fa",
-      "source": "Met Éireann via MeteoAlarm",
-      "source_kind": "official_weather_warning",
-      "country_code": "IE",
-      "title": "Yellow Wind Warning issued for Ireland - From Bloody Foreland to Wicklow Head to Loop Head, on the Irish Sea",
-      "event": "Yellow Gale",
-      "hazard": "Gale",
-      "colour": "yellow",
-      "severity": "moderate",
-      "area": "From Bloody Foreland to Wicklow Head to Loop Head, on the Irish Sea",
-      "areas": [
-        "From Bloody Foreland to Wicklow Head to Loop Head",
-        "on the Irish Sea"
-      ],
-      "issued_at": "2026-12-20T05:02:08Z",
-      "onset": "2026-12-20T00:00:00Z",
-      "expires": "2026-12-20T14:00:00Z",
-      "url": "https://www.met.ie/warnings",
-      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/4f3f28be-2b31-4c90-a801-8a5b8fa2827e",
-      "geographic_precision": "Official warning area: From Bloody Foreland to Wicklow Head to Loop Head, on the Irish Sea"
-    }
-  ]
+  "items": []
 }

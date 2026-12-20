@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-20T12:04:34Z",
+  "generated_at": "2026-12-20T17:16:14Z",
   "sources": {
     "who": {
       "label": "WHO Disease Outbreak News",
       "url": "https://www.who.int/emergencies/disease-outbreak-news",
-      "checked_at": "2026-12-20T12:04:25Z",
+      "checked_at": "2026-12-20T17:16:05Z",
       "ok": true,
       "count": 40,
       "latest": "2026-12-19T19:00:00Z",
-      "last_success_at": "2026-12-20T12:04:25Z",
+      "last_success_at": "2026-12-20T17:16:05Z",
       "error": null
     },
     "ecdc": {
       "label": "ECDC surveillance feeds",
       "url": "https://www.ecdc.europa.eu/en/rss-feeds",
-      "checked_at": "2026-12-20T12:04:26Z",
+      "checked_at": "2026-12-20T17:16:05Z",
       "ok": true,
       "count": 20,
       "latest": "2026-12-04T16:36:21Z",
-      "last_success_at": "2026-12-20T12:04:26Z",
+      "last_success_at": "2026-12-20T17:16:05Z",
       "error": null
     },
     "hpsc": {
       "label": "HPSC epidemiology reports",
       "url": "https://www.hpsc.ie/epidemiology-reports",
-      "checked_at": "2026-12-20T12:04:27Z",
+      "checked_at": "2026-12-20T17:16:06Z",
       "ok": true,
       "count": 30,
       "latest": "2026-12-17T00:00:00Z",
-      "last_success_at": "2026-12-20T12:04:27Z",
+      "last_success_at": "2026-12-20T17:16:06Z",
       "error": null
     },
     "hpsc_wastewater": {
       "label": "HPSC SARS-CoV-2 wastewater",
       "url": "https://www.hpsc.ie/p/nationalwastewatersurveillanceprogramme/wastewater-surveillance-reports-2026/",
-      "checked_at": "2026-12-20T12:04:34Z",
+      "checked_at": "2026-12-20T17:16:14Z",
       "ok": true,
       "count": 31,
       "latest": "2026-09-16",
-      "last_success_at": "2026-12-20T12:04:34Z",
+      "last_success_at": "2026-12-20T17:16:14Z",
       "error": null,
       "note": "Latest HPSC report: week 37 2026"
     }

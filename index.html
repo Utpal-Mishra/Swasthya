@@ -9,11 +9,13 @@
   <link rel="stylesheet" href="page-layout.css">
   <link rel="stylesheet" href="public-health.css">
   <link rel="stylesheet" href="alerts.css">
+  <link rel="stylesheet" href="connected.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="Swasthya home"><span class="brand-mark">S</span><span><strong>Swasthya</strong><small>Local health alerts · Ireland</small></span></a>
-    <nav aria-label="Main navigation"><a class="active-nav" href="index.html">Around me</a><a href="#official-weather">Warnings</a><a href="#sources">Sources</a><a href="#emergency">Emergency</a></nav>
+    <div class="sync-pill" id="syncPill" role="status"><span class="sync-dot"></span><span id="syncText">Connecting…</span></div>
+    <nav aria-label="Main navigation"><a class="active-nav" href="index.html">Around me</a><a href="#weather-explorer">Weather</a><a href="#briefing">Briefing</a><a href="#official-weather">Warnings</a><a href="#sources">Sources</a><a href="#emergency">Emergency</a></nav>
   </header>
 
   <main>
@@ -40,6 +42,39 @@
       <details class="context-details"><summary>Data confidence and sources</summary><div id="contextProvenance" class="provenance-grid"><div><span>Location</span><strong>Not resolved</strong></div><div><span>Weather</span><strong>Not loaded</strong></div><div><span>Public health</span><strong>Loading official sources</strong></div></div></details>
     </section>
 
+    <section id="weather-explorer" class="section-block explorer" aria-labelledby="explorerTitle">
+      <div class="section-heading"><div><p class="eyebrow">WEATHER AND YOUR HEALTH · NEXT 72 HOURS</p><h2 id="explorerTitle">Explore the conditions around you</h2></div><span id="explorerMeta" class="demo-badge">Loading…</span></div>
+      <p class="section-intro">Pick a layer and slide through the next three days. Every tile, the chart and the health note follow the hour you choose. These are Open-Meteo model forecasts: guidance, not official warnings.</p>
+      <div class="explorer-shell">
+        <div class="explorer-main">
+          <div class="layer-chips" id="layerChips" role="tablist" aria-label="Weather layer"></div>
+          <div class="readout" id="wxReadout" aria-live="polite"></div>
+          <figure class="wx-chart-wrap"><svg id="wxChart" class="wx-chart" viewBox="0 0 720 210" role="img" aria-label="72-hour forecast chart"></svg><figcaption class="wx-legend" id="wxLegend"></figcaption></figure>
+          <div class="time-controls">
+            <div class="time-chips" id="timeChips" role="group" aria-label="Jump to time"></div>
+            <button type="button" class="play-button" id="wxPlay" aria-pressed="false" aria-label="Play the 72-hour forecast">▶</button>
+            <input type="range" id="hourSlider" min="0" max="72" value="0" aria-label="Hours ahead">
+          </div>
+        </div>
+        <aside class="explorer-side">
+          <p class="side-title" id="wxTilesTitle">At this hour</p>
+          <div class="wx-tiles" id="wxTiles"></div>
+          <div class="wx-outlook" id="wxOutlook"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="briefing" class="section-block briefing" aria-labelledby="briefingTitle">
+      <div class="section-heading"><div><p class="eyebrow">CONNECTED BRIEFING</p><h2 id="briefingTitle">Today's health headlines, connected to you</h2></div><button type="button" class="play-briefing" id="storyPlay" aria-pressed="false"><span class="play-icon">▶</span> <span id="storyPlayLabel">Play briefing</span></button></div>
+      <p class="section-intro">Each story joins every connected report on one topic, from your county out to the world, and says what it means here. The rings show how close each story reaches. Numbers match the stories below.</p>
+      <div class="briefing-shell">
+        <figure class="reach-wrap"><svg id="reachMap" class="reach-map" viewBox="0 0 360 360" role="img" aria-label="How close each story reaches"></svg><figcaption class="reach-caption">Distance is about reach, not miles: a WHO report on another continent sits on the outer ring.</figcaption></figure>
+        <div class="spotlight" id="storySpotlight" aria-live="polite"></div>
+      </div>
+      <div class="scope-chips" id="scopeChips" role="group" aria-label="Filter stories by reach"></div>
+      <div class="thread-list" id="threadList"></div>
+    </section>
+
     <section class="metrics" aria-label="Location awareness summary"><article><span>County</span><strong id="areaMetric">Cork</strong></article><article><span>Radius</span><strong id="radiusMetric">5 km</strong></article><article><span>Current signals</span><strong id="signalMetric">0</strong></article><article><span>Checked</span><strong id="checkedMetric">—</strong></article></section>
 
     <section id="official-weather" class="section-block"><div class="section-heading"><div><p class="eyebrow">MET ÉIREANN WARNINGS</p><h2>Official weather warnings</h2></div><span id="weatherWarningMeta" class="demo-badge">Loading…</span></div><p class="section-intro">Active warnings from Met Éireann, via the MeteoAlarm feed, checked every hour. A warning that names your county outranks the modelled weather.</p><div id="weatherWarningGrid" class="weather-warning-grid" aria-live="polite"></div></section>
@@ -60,6 +95,8 @@
 
   <footer><p><strong>Swasthya</strong> · Local health alerts for Ireland · Awareness, not medical advice</p><a href="https://github.com/Utpal-Mishra/Swasthya" target="_blank" rel="noopener">View source on GitHub ↗</a></footer>
   <script src="signals.js"></script>
+  <script src="weather.js"></script>
+  <script src="briefing.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

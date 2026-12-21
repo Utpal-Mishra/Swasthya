@@ -29,6 +29,8 @@ It raises awareness. It does not diagnose, it does not trace contacts, and it ne
 ## How it works
 
 - `index.html`, `app.js`, `signals.js` and the CSS files are the static site. `signals.js` holds the freshness and matching rules as pure functions, shared with the tests.
+- `weather.js` powers the **weather explorer**: eight layers (temperature and feels-like, rain, wind and gusts, pressure trend, humidity and dew point, UV, air quality, pollen) over a 72-hour timeline, each with a short health note. All values are Open-Meteo model guidance, never presented as official warnings.
+- `briefing.js` powers the **connected briefing**: it groups HPSC, ECDC, WHO and local wastewater items into one story per topic, ranks them by reach (near you, Ireland, Europe, world) and says what each means in Ireland. Stale items stay visible in a story's chain but never set its reach or make it current.
 - `scripts/` holds the Python fetchers that GitHub Actions runs on a schedule. They write JSON into `data/` and commit it.
 - `.github/workflows/pages.yml` publishes only the public files (built by `scripts/build_site.sh`) to GitHub Pages.
 

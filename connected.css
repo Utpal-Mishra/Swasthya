@@ -112,7 +112,7 @@ button:focus-visible,[role=button]:focus-visible,input[type=range]:focus-visible
 .chain li b{color:var(--ink);white-space:nowrap;font-size:.68rem}
 .chain li span:last-of-type{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chain li em{grid-column:3;font-style:normal;color:#e5b85c;font-size:.62rem}
-.chain li.stale{opacity:.7}
+.chain li.chain-old{opacity:.7}
 .scope-dot{width:8px;height:8px;border-radius:50%;margin-left:-15px;border:2px solid #07110d}
 .scope-dot.scope-local{background:#52d98d}.scope-dot.scope-ireland{background:#9fe0c4}.scope-dot.scope-europe{background:#79bdf2}.scope-dot.scope-world{background:#b39cff}
 .spot-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:12px}

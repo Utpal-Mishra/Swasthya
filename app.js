@@ -1141,7 +1141,7 @@ function renderSpotlight() {
     ? `<div class="chain" aria-label="How this story connects"><span class="chain-title">Connected reports</span><ol>${s.chain
         .map(
           (c) =>
-            `<li class="${c.current ? '' : 'stale'}"><a href="${safeUrl(c.url)}" target="_blank" rel="noopener"><span class="scope-dot scope-${c.scope}"></span><b>${safeText(c.label)}</b><span>${safeText(c.title)}</span>${c.current ? '' : '<em>older than freshness limit</em>'}</a></li>`,
+            `<li class="${c.current ? '' : 'chain-old'}"><a href="${safeUrl(c.url)}" target="_blank" rel="noopener"><span class="scope-dot scope-${c.scope}"></span><b>${safeText(c.label)}</b><span>${safeText(c.title)}</span>${c.current ? '' : '<em>older than freshness limit</em>'}</a></li>`,
         )
         .join('')}</ol></div>`
     : '';

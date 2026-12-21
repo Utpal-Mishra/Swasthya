@@ -52,6 +52,7 @@ const els = {
   wxTiles: $('wxTiles'),
   wxTilesTitle: $('wxTilesTitle'),
   wxOutlook: $('wxOutlook'),
+  planDay: $('planDay'),
   storyPlay: $('storyPlay'),
   storyPlayLabel: $('storyPlayLabel'),
   reachMap: $('reachMap'),
@@ -783,6 +784,7 @@ function renderAll() {
   renderAlerts(c);
   renderSourceHealth();
   renderExplorer();
+  renderPlanDay();
   renderBriefing(c);
   renderSync();
   return c;
@@ -980,6 +982,63 @@ function renderExplorer() {
   els.wxOutlook.innerHTML = o
     ? `<strong>Next ${o.hours} h at a glance</strong><p>${Math.round(o.min)}°C to ${Math.round(o.max)}°C · ${o.rainTotal.toFixed(o.rainTotal < 10 ? 1 : 0)} mm of rain · strongest gust ${Math.round(o.maxGust ?? 0)} km/h ${o.maxGustTime ? `(${safeText(hourLabel(o.maxGustTime))})` : ''}</p>`
     : '';
+}
+
+
+function dayWord(isoDay) {
+  const today = String(state.weather?.current?.time || '').slice(0, 10);
+  if (isoDay === today) return 'Today';
+  const d = new Date(`${isoDay}T12:00:00`);
+  const t = new Date(`${today}T12:00:00`);
+  if ((d - t) / 86400000 === 1) return 'Tomorrow';
+  return new Intl.DateTimeFormat('en-IE', { weekday: 'long' }).format(d);
+}
+function planCard(icon, title, body, tone = '') {
+  return `<article class="plan-card ${tone}"><p class="plan-title"><span>${icon}</span>${safeText(title)}</p>${body}</article>`;
+}
+function renderPlanDay() {
+  if (!els.planDay) return;
+  const h = state.weather?.hourly;
+  if (!h?.time?.length) {
+    els.planDay.innerHTML = '';
+    return;
+  }
+  const base = wxBase();
+  const windows = W.bestWindows(h, base);
+  const ice = W.iceRisk(h, base);
+  const trips = W.commutes(h, base);
+  const bring = W.whatToBring(h, base, state.weather.daily);
+  const dry = W.dryingOutlook(h, base);
+  const winBody = windows.length
+    ? `<ol class="plan-list">${windows
+        .map(
+          (w, k) =>
+            `<li><button type="button" class="plan-time" data-jump="${w.i - base}"><b>${safeText(dayWord(w.start.slice(0, 10)))} ${safeText(w.start.slice(11, 16))}–${safeText(w.end.slice(11, 16))}</b><span class="score-pill" style="--s:${w.score}">${w.score < 40 ? 'Poor' : k === 0 ? 'Best' : 'Next best'} · ${w.score}/100</span></button><small>${safeText(w.why)}</small></li>`,
+        )
+        .join('')}</ol>`
+    : '<p class="plan-empty">No daylight left in the next 36 hours.</p>';
+  const tripBody = trips.length
+    ? `<ul class="plan-list">${trips
+        .map(
+          (t) =>
+            `<li><span class="plan-row"><b>${safeText(t.label)}</b><span class="verdict verdict-${t.verdict.toLowerCase()}">${safeText(t.verdict)}</span></span><small>${safeText(dayWord(t.day))} from ${safeText(t.from)} · ${safeText(t.notes.join(', '))}</small></li>`,
+        )
+        .join('')}</ul>`
+    : '<p class="plan-empty">No commute hours in range.</p>';
+  const bringBody = `<ul class="bring-list">${bring.map((b) => `<li><span>${b.icon}</span><b>${safeText(b.label)}</b><small>${safeText(b.why)}</small></li>`).join('')}</ul>`;
+  const iceBody = ice
+    ? `<p class="plan-big warn">From ${safeText(dayWord(ice.time.slice(0, 10)).toLowerCase())} ${safeText(ice.time.slice(11, 16))}</p><small>Down to ${Math.round(ice.min)}°C with ${safeText(ice.reason)}. Untreated footpaths and steps may be slippery; falls are a common winter injury, especially for older people.</small>`
+    : '<p class="plan-big ok">Unlikely</p><small>No near-freezing hours in the next 24 hours.</small>';
+  const dryBody = dry
+    ? `<p class="plan-big ${dry.verdict === 'Good' ? 'ok' : dry.verdict === 'Possible' ? 'mid' : 'warn'}">${safeText(dry.verdict)}</p><small>${safeText(dry.detail)}</small>`
+    : '';
+  els.planDay.innerHTML = [
+    planCard('🚶', 'Best time to be outside', winBody, 'wide'),
+    planCard('🚌', 'Commute check', trips.length ? tripBody : tripBody),
+    planCard('🎒', 'Bring or wear', bringBody),
+    planCard('🧊', 'Ice on paths', iceBody, ice ? 'alert' : ''),
+    planCard('👕', 'Washing on the line', dryBody),
+  ].join('');
 }
 
 function setWxOffset(o) {
@@ -1406,6 +1465,13 @@ els.hourSlider.addEventListener('input', () => {
   setWxOffset(els.hourSlider.value);
 });
 els.wxPlay.addEventListener('click', toggleWxPlay);
+els.planDay.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-jump]');
+  if (!b) return;
+  stopWxPlay();
+  state.wx.layer = 'rain';
+  setWxOffset(b.dataset.jump);
+});
 els.wxChart.addEventListener('click', (e) => {
   const r = els.wxChart.getBoundingClientRect();
   if (!r.width) return;

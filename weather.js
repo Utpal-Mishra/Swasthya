@@ -302,6 +302,151 @@
     return d;
   }
 
+
+  /* ---------- plan your day: practical guidance from the hourly forecast ---------- */
+
+  const hh = (iso) => String(iso || '').slice(11, 16);
+  const at = (h, k, i) => (h[k] && h[k][i] != null ? Number(h[k][i]) : null);
+
+  /** How pleasant one hour is to be outside, 0 (avoid) to 100 (ideal). */
+  function outdoorScore(h, i) {
+    let s = 100;
+    const prob = at(h, 'precipitation_probability', i) ?? 0;
+    const mm = at(h, 'precipitation', i) ?? 0;
+    const gust = at(h, 'wind_gusts_10m', i) ?? 0;
+    const feel = at(h, 'apparent_temperature', i) ?? at(h, 'temperature_2m', i) ?? 10;
+    s -= prob * 0.45 + Math.min(mm, 5) * 9;
+    s -= Math.max(0, gust - 30) * 0.9;
+    s -= Math.max(0, 6 - feel) * 3 + Math.max(0, feel - 24) * 3;
+    return Math.max(0, Math.round(s));
+  }
+
+  /** Best two-hour daylight windows in the next `hours`, best first, never overlapping. */
+  function bestWindows(h, idx, hours = 36, count = 2) {
+    if (!h || !h.time) return [];
+    const cands = [];
+    for (let i = idx; i < Math.min(h.time.length - 1, idx + hours); i += 1) {
+      if (at(h, 'is_day', i) !== 1 || at(h, 'is_day', i + 1) !== 1) continue;
+      const score = Math.round((outdoorScore(h, i) + outdoorScore(h, i + 1)) / 2);
+      cands.push({ start: h.time[i], end: h.time[i + 1].slice(0, 11) + String(Number(hh(h.time[i + 1]).slice(0, 2)) + 1).padStart(2, '0') + ':00', i, score });
+    }
+    cands.sort((a, b) => b.score - a.score || a.i - b.i);
+    const out = [];
+    for (const c of cands) {
+      if (out.length >= count) break;
+      if (out.some((o) => Math.abs(o.i - c.i) < 3)) continue;
+      const feel = at(h, 'apparent_temperature', c.i);
+      const prob = Math.max(at(h, 'precipitation_probability', c.i) ?? 0, at(h, 'precipitation_probability', c.i + 1) ?? 0);
+      const gust = Math.max(at(h, 'wind_gusts_10m', c.i) ?? 0, at(h, 'wind_gusts_10m', c.i + 1) ?? 0);
+      out.push({ ...c, why: `${prob}% rain chance · gusts ${Math.round(gust)} km/h · feels ${Math.round(feel ?? 0)}°C` });
+    }
+    return out;
+  }
+
+  /** First hour in the next `hours` where untreated paths may ice: near-freezing and wet or damp. */
+  function iceRisk(h, idx, hours = 24) {
+    if (!h || !h.time) return null;
+    for (let i = idx; i < Math.min(h.time.length, idx + hours); i += 1) {
+      const t = at(h, 'temperature_2m', i);
+      if (t == null || t > 1) continue;
+      const wetBefore = [0, 1, 2, 3, 4, 5, 6].some((k) => (at(h, 'precipitation', i - k) ?? 0) > 0);
+      const damp = (at(h, 'relative_humidity_2m', i) ?? 0) >= 90;
+      if (t <= 0 || wetBefore || damp) {
+        let min = t;
+        for (let j = i; j < Math.min(h.time.length, idx + hours); j += 1) min = Math.min(min, at(h, 'temperature_2m', j) ?? min);
+        return { time: h.time[i], min, reason: wetBefore ? 'wet surfaces then freezing' : damp ? 'damp air near freezing' : 'sub-zero temperatures' };
+      }
+    }
+    return null;
+  }
+
+  /** Conditions for the next morning (07-09) and evening (17-19) commute. */
+  function commutes(h, idx) {
+    if (!h || !h.time) return [];
+    const out = [];
+    for (const [label, from, to] of [
+      ['Morning commute', 7, 9],
+      ['Evening commute', 17, 19],
+    ]) {
+      const hrs = [];
+      for (let i = idx; i < Math.min(h.time.length, idx + 36); i += 1) {
+        const hr = Number(hh(h.time[i]).slice(0, 2));
+        if (hr >= from && hr < to) hrs.push(i);
+        else if (hrs.length) break;
+      }
+      if (!hrs.length) continue;
+      const prob = Math.max(...hrs.map((i) => at(h, 'precipitation_probability', i) ?? 0));
+      const mm = hrs.reduce((a, i) => a + (at(h, 'precipitation', i) ?? 0), 0);
+      const gust = Math.max(...hrs.map((i) => at(h, 'wind_gusts_10m', i) ?? 0));
+      const feel = Math.min(...hrs.map((i) => at(h, 'apparent_temperature', i) ?? 99));
+      const dark = hrs.some((i) => at(h, 'is_day', i) === 0);
+      let verdict = 'Good';
+      if (prob >= 60 || mm >= 2 || gust >= 55) verdict = 'Tricky';
+      else if (prob >= 35 || gust >= 40 || feel <= 0) verdict = 'Fair';
+      const notes = [];
+      if (prob >= 35) notes.push(`${prob}% rain chance`);
+      if (gust >= 40) notes.push(`gusts ${Math.round(gust)} km/h`);
+      if (feel <= 2) notes.push(`feels ${Math.round(feel)}°C`);
+      if (dark) notes.push('in the dark');
+      out.push({ label, day: h.time[hrs[0]].slice(0, 10), from: hh(h.time[hrs[0]]), verdict, notes: notes.length ? notes : ['dry and calm'] });
+    }
+    return out;
+  }
+
+  /** Short "bring or wear" list for the daylight hours of the next 12 hours. */
+  function whatToBring(h, idx, daily) {
+    if (!h || !h.time) return [];
+    const end = Math.min(h.time.length, idx + 12);
+    const items = [];
+    let prob = 0;
+    let feel = 99;
+    let uv = 0;
+    let gust = 0;
+    for (let i = idx; i < end; i += 1) {
+      prob = Math.max(prob, at(h, 'precipitation_probability', i) ?? 0);
+      feel = Math.min(feel, at(h, 'apparent_temperature', i) ?? 99);
+      uv = Math.max(uv, at(h, 'uv_index', i) ?? 0);
+      gust = Math.max(gust, at(h, 'wind_gusts_10m', i) ?? 0);
+    }
+    if (prob >= 50) items.push(gust >= 50 ? ['🧥', 'Waterproof jacket', 'too gusty for an umbrella'] : ['☂️', 'Umbrella', `up to ${prob}% rain chance`]);
+    if (feel <= 5) items.push(['🧣', 'Warm layers, hat and gloves', `feels as low as ${Math.round(feel)}°C`]);
+    if (uv >= 3) items.push(['🧴', 'Sunscreen', `UV up to ${uv.toFixed(1)}`]);
+    const day = daily && daily.time ? daily.time.indexOf(String(h.time[idx]).slice(0, 10)) : -1;
+    const sunset = day >= 0 && daily.sunset ? hh(daily.sunset[day]) : '';
+    if (sunset) items.push(['🔦', 'Something reflective after dark', `sunset at ${sunset}`]);
+    if (!items.length) items.push(['👟', 'Nothing special', 'a settled spell']);
+    return items.map(([icon, label, why]) => ({ icon, label, why }));
+  }
+
+  /** Can washing dry outside today? Needs 4+ dry daylight hours with a breeze and not-saturated air. */
+  function dryingOutlook(h, idx) {
+    if (!h || !h.time) return null;
+    const today = String(h.time[idx]).slice(0, 10);
+    let run = 0;
+    let best = 0;
+    let bestStart = null;
+    let start = null;
+    for (let i = idx; i < h.time.length && String(h.time[i]).slice(0, 10) === today; i += 1) {
+      const ok =
+        at(h, 'is_day', i) === 1 &&
+        (at(h, 'precipitation_probability', i) ?? 100) < 30 &&
+        (at(h, 'precipitation', i) ?? 1) === 0 &&
+        (at(h, 'relative_humidity_2m', i) ?? 100) < 88 &&
+        (at(h, 'wind_speed_10m', i) ?? 0) >= 8;
+      if (ok) {
+        if (!run) start = h.time[i];
+        run += 1;
+        if (run > best) {
+          best = run;
+          bestStart = start;
+        }
+      } else run = 0;
+    }
+    if (best >= 4) return { verdict: 'Good', detail: `${best} dry, breezy hours from ${hh(bestStart)}` };
+    if (best >= 2) return { verdict: 'Possible', detail: `only ${best} dry hours from ${hh(bestStart)}, bring it in early` };
+    return { verdict: 'Dry indoors', detail: 'too wet, damp or still today. Ventilate the room to limit indoor damp and mould' };
+  }
+
   return {
     LAYERS,
     WEATHER_HOURLY,
@@ -316,5 +461,11 @@
     outlook,
     colourFor,
     nextRun,
+    outdoorScore,
+    bestWindows,
+    iceRisk,
+    commutes,
+    whatToBring,
+    dryingOutlook,
   };
 });

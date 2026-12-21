@@ -106,3 +106,62 @@ test('colours stay on the ramp', () => {
   assert.equal(W.colourFor(t, 100), t.colours[t.colours.length - 1]);
   assert.match(W.colourFor(t, 10), /^#[0-9a-f]{6}$/);
 });
+
+// A small synthetic day: dry, calm morning; wet, gusty afternoon; freezing night after rain.
+function day() {
+  const h = { time: [], is_day: [], precipitation_probability: [], precipitation: [], wind_gusts_10m: [], wind_speed_10m: [], apparent_temperature: [], temperature_2m: [], relative_humidity_2m: [], uv_index: [] };
+  for (let i = 0; i < 30; i += 1) {
+    const hr = i % 24;
+    h.time.push(`2026-12-${21 + Math.floor(i / 24)}T${String(hr).padStart(2, '0')}:00`);
+    h.is_day.push(hr >= 9 && hr <= 16 ? 1 : 0);
+    const wet = hr >= 13 && hr <= 18;
+    h.precipitation_probability.push(wet ? 80 : 10);
+    h.precipitation.push(wet ? 2 : 0);
+    h.wind_gusts_10m.push(wet ? 60 : 20);
+    h.wind_speed_10m.push(12);
+    h.temperature_2m.push(hr >= 20 || hr < 6 ? -1 : 6);
+    h.apparent_temperature.push(hr >= 20 || hr < 6 ? -4 : 4);
+    h.relative_humidity_2m.push(80);
+    h.uv_index.push(0.4);
+  }
+  return h;
+}
+
+test('best outdoor windows are dry daylight hours, best first', () => {
+  const w = W.bestWindows(day(), 8, 12);
+  assert.ok(w.length >= 1);
+  const hr = Number(w[0].start.slice(11, 13));
+  assert.ok(hr >= 9 && hr <= 11, `expected morning window, got ${w[0].start}`);
+  assert.ok(w.every((x) => Number(x.start.slice(11, 13)) < 13 || Number(x.start.slice(11, 13)) > 18 || x.score < w[0].score));
+});
+
+test('ice risk flags freezing after rain, and stays quiet when mild', () => {
+  const ice = W.iceRisk(day(), 8, 24);
+  assert.equal(ice.time, '2026-12-21T20:00');
+  assert.equal(ice.reason, 'wet surfaces then freezing');
+  const mild = day();
+  mild.temperature_2m = mild.temperature_2m.map(() => 7);
+  assert.equal(W.iceRisk(mild, 8, 24), null);
+});
+
+test('commute check rates the wet evening as tricky', () => {
+  const c = W.commutes(day(), 8);
+  const evening = c.find((x) => x.label === 'Evening commute');
+  assert.equal(evening.verdict, 'Tricky');
+  assert.ok(evening.notes.some((n) => /rain/.test(n)));
+});
+
+test('what to bring swaps an umbrella for a jacket when it is gusty', () => {
+  const items = W.whatToBring(day(), 8, { time: ['2026-12-21'], sunset: ['2026-12-21T16:24'] }).map((x) => x.label);
+  assert.ok(items.includes('Waterproof jacket'));
+  assert.ok(!items.includes('Umbrella'));
+  assert.ok(items.includes('Something reflective after dark'));
+});
+
+test('washing dries only with enough dry, breezy daylight', () => {
+  const d = W.dryingOutlook(day(), 9);
+  assert.equal(d.verdict, 'Good');
+  const wet = day();
+  wet.precipitation = wet.precipitation.map(() => 1);
+  assert.equal(W.dryingOutlook(wet, 9).verdict, 'Dry indoors');
+});

@@ -1,8 +1,30 @@
 {
-  "generated_at": "2026-12-20T18:15:47Z",
+  "generated_at": "2026-12-22T08:44:51Z",
   "source": "Met Éireann warnings via MeteoAlarm / EUMETNET Atom feed",
   "source_url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland",
   "licence": "MeteoAlarm terms, equivalent to CC BY 4.0",
   "notice": "Official Met Éireann warnings via MeteoAlarm. Each warning keeps its published warning area; a warning for your county is not proof that your exact location is affected.",
-  "items": []
+  "items": [
+    {
+      "id": "meteoalarm-ie-83f548feb3f050e1",
+      "source": "Met Éireann via MeteoAlarm",
+      "source_kind": "official_weather_warning",
+      "country_code": "IE",
+      "title": "Yellow Wind Warning issued for Ireland - From Erris Head to Bloody Foreland to Fair Head",
+      "event": "Yellow Gale",
+      "hazard": "Gale",
+      "colour": "yellow",
+      "severity": "moderate",
+      "area": "From Erris Head to Bloody Foreland to Fair Head",
+      "areas": [
+        "From Erris Head to Bloody Foreland to Fair Head"
+      ],
+      "issued_at": "2026-12-22T05:25:11Z",
+      "onset": "2026-12-23T05:00:00Z",
+      "expires": "2026-12-23T22:00:00Z",
+      "url": "https://www.met.ie/warnings",
+      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/c74122b4-3d83-4b6a-a15b-96e668c78cc1",
+      "geographic_precision": "Official warning area: From Erris Head to Bloody Foreland to Fair Head"
+    }
+  ]
 }

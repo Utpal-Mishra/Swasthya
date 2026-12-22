@@ -1,10 +1,31 @@
 {
-  "generated_at": "2026-12-22T08:44:51Z",
+  "generated_at": "2026-12-22T16:39:07Z",
   "source": "Met Éireann warnings via MeteoAlarm / EUMETNET Atom feed",
   "source_url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland",
   "licence": "MeteoAlarm terms, equivalent to CC BY 4.0",
   "notice": "Official Met Éireann warnings via MeteoAlarm. Each warning keeps its published warning area; a warning for your county is not proof that your exact location is affected.",
   "items": [
+    {
+      "id": "meteoalarm-ie-d11b1b7fb9f4f2ba",
+      "source": "Met Éireann via MeteoAlarm",
+      "source_kind": "official_weather_warning",
+      "country_code": "IE",
+      "title": "Yellow Wind Warning issued for Ireland - From Erris Head to Rossan Point to Malin Head",
+      "event": "Yellow Gale",
+      "hazard": "Gale",
+      "colour": "yellow",
+      "severity": "moderate",
+      "area": "From Erris Head to Rossan Point to Malin Head",
+      "areas": [
+        "From Erris Head to Rossan Point to Malin Head"
+      ],
+      "issued_at": "2026-12-22T15:12:39Z",
+      "onset": "2026-12-22T19:00:00Z",
+      "expires": "2026-12-22T22:00:00Z",
+      "url": "https://www.met.ie/warnings",
+      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/47e9414d-2199-49ed-a079-5a5f89460e2c",
+      "geographic_precision": "Official warning area: From Erris Head to Rossan Point to Malin Head"
+    },
     {
       "id": "meteoalarm-ie-83f548feb3f050e1",
       "source": "Met Éireann via MeteoAlarm",

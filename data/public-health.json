@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T21:30:34Z",
+  "generated_at": "2026-12-22T00:28:28Z",
   "notice": "Country, regional and available local public-health signals are aggregated from official sources. Absence of a matched item does not mean absence of disease. Geographic precision is always shown.",
   "items": [
     {
@@ -485,37 +485,6 @@
       "summary": "Official HPSC surveillance publication. Open the source for disease-specific geography, methods and interpretation."
     },
     {
-      "id": "who-2026-DON625",
-      "source": "WHO",
-      "source_kind": "global_outbreak",
-      "title": "Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo, Kenya and Nigeria",
-      "published_at": "2026-11-06T20:42:12Z",
-      "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON625",
-      "countries": [
-        "CD",
-        "CG",
-        "KE",
-        "NG"
-      ],
-      "regions": [],
-      "geographic_precision": "country/region as described in the WHO report",
-      "importance": "high",
-      "summary": "Since the publication of the previous Disease Outbreak News on 23 October 2026, the Bundibugyo virus disease (BVD) outbreak has expanded geographically in the Democratic Republic of the Congo. While some areas have seen a slight decline in cases, sustained, high-level transmission continues overall in the Democratic Republic of the Congo. As of 3 November 2026, a total of 10 668 confirmed cases, including 5198 deaths (crude case fatality ratio: 48.7%), have been reported across 67 health zones in eight provinces, with active transmission ongoing in 51 health zones. The high proportion of deaths occurring in communities, especially among young children, continues to highlight challenges in ea"
-    },
-    {
-      "id": "who-2026-DON624",
-      "source": "WHO",
-      "source_kind": "global_outbreak",
-      "title": "Yellow fever - WHO African Region",
-      "published_at": "2026-11-06T19:00:00Z",
-      "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON624",
-      "countries": [],
-      "regions": [],
-      "geographic_precision": "global or multi-location event",
-      "importance": "moderate",
-      "summary": "Yellow fever transmission continues in the WHO African Region, with recent outbreak activity concentrated in parts of West Africa. Between 1 January and 12 October 2026, 67 confirmed cases, including 18 deaths, were recorded in nine countries in the Region: Burkina Faso, Cameroon, the Central African Republic, Côte d’Ivoire, Ghana, Guinea, Liberia, Nigeria and Togo. The most recent outbreak activity has been concentrated in Burkina Faso, Côte d’Ivoire, Ghana and Liberia, including in areas close to international borders. Occupational and environmental exposures, including work in or near forested areas, mining activities, and other outdoor occupations, are important risk factors for yellow f"
-    },
-    {
       "id": "hpsc-sari-surveillance-report-week-44-2026",
       "source": "HPSC",
       "source_kind": "national_surveillance",
@@ -612,36 +581,6 @@
       "title": "National Environmental Incidents Surveillance Report",
       "published_at": "2026-10-27T00:00:00Z",
       "url": "https://file.hpsc.ie/uploads/environmentandhealth/epidemiologicaldata/annualquarterly/1793103914.pptx",
-      "countries": [
-        "IE"
-      ],
-      "regions": [],
-      "geographic_precision": "Ireland national/report-specific surveillance",
-      "importance": "info",
-      "summary": "Official HPSC surveillance publication. Open the source for disease-specific geography, methods and interpretation."
-    },
-    {
-      "id": "hpsc-integrated-respiratory-virus-bulletin-week-42-2026",
-      "source": "HPSC",
-      "source_kind": "national_surveillance",
-      "title": "Integrated Respiratory Virus Bulletin Week 42 2026",
-      "published_at": "2026-10-23T00:00:00Z",
-      "url": "https://file.hpsc.ie/uploads/acuterespiratoryinfection/surveillancereports/1792759584.html",
-      "countries": [
-        "IE"
-      ],
-      "regions": [],
-      "geographic_precision": "Ireland national/report-specific surveillance",
-      "importance": "info",
-      "summary": "Official HPSC surveillance publication. Open the source for disease-specific geography, methods and interpretation."
-    },
-    {
-      "id": "hpsc-ntegrated-respiratory-virus-bulletin-week-42-2026",
-      "source": "HPSC",
-      "source_kind": "national_surveillance",
-      "title": "ntegrated Respiratory Virus Bulletin Week 42 2026",
-      "published_at": "2026-10-23T00:00:00Z",
-      "url": "https://file.hpsc.ie/uploads/acuterespiratoryinfection/surveillancereports/1792759467.html",
       "countries": [
         "IE"
       ],

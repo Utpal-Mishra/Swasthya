@@ -1,7 +1,52 @@
 {
-  "generated_at": "2026-12-22T00:28:28Z",
+  "generated_at": "2026-12-23T22:52:18Z",
   "notice": "Country, regional and available local public-health signals are aggregated from official sources. Absence of a matched item does not mean absence of disease. Geographic precision is always shown.",
   "items": [
+    {
+      "id": "hpsc-sari-surveillance-report-week-51-2026",
+      "source": "HPSC",
+      "source_kind": "national_surveillance",
+      "title": "SARI Surveillance Report, Week 51 2026",
+      "published_at": "2026-12-23T00:00:00Z",
+      "url": "https://file.hpsc.ie/uploads/acuterespiratoryinfection/surveillancereports/1798040762.html",
+      "countries": [
+        "IE"
+      ],
+      "regions": [],
+      "geographic_precision": "Ireland national/report-specific surveillance",
+      "importance": "info",
+      "summary": "Official HPSC surveillance publication. Open the source for disease-specific geography, methods and interpretation."
+    },
+    {
+      "id": "hpsc-integrated-respiratory-virus-bulletin-week-51-2026",
+      "source": "HPSC",
+      "source_kind": "national_surveillance",
+      "title": "Integrated Respiratory Virus Bulletin Week 51 2026",
+      "published_at": "2026-12-23T00:00:00Z",
+      "url": "https://file.hpsc.ie/uploads/acuterespiratoryinfection/surveillancereports/1798040566.html",
+      "countries": [
+        "IE"
+      ],
+      "regions": [],
+      "geographic_precision": "Ireland national/report-specific surveillance",
+      "importance": "info",
+      "summary": "Official HPSC surveillance publication. Open the source for disease-specific geography, methods and interpretation."
+    },
+    {
+      "id": "hpsc-summary-report-on-carbapenemase-producing-enterobacterales-cpe-october-2026",
+      "source": "HPSC",
+      "source_kind": "national_surveillance",
+      "title": "Summary Report on Carbapenemase Producing Enterobacterales (CPE) October 2026",
+      "published_at": "2026-12-23T00:00:00Z",
+      "url": "https://file.hpsc.ie/uploads/carbapenemresistantenterobacteriaceaecre/surveillancereports/1798039160.pdf",
+      "countries": [
+        "IE"
+      ],
+      "regions": [],
+      "geographic_precision": "Ireland national/report-specific surveillance",
+      "importance": "info",
+      "summary": "Official HPSC surveillance publication. Open the source for disease-specific geography, methods and interpretation."
+    },
     {
       "id": "who-2026-DON638",
       "source": "WHO",

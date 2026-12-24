@@ -1,0 +1,77 @@
+/* Phone and small-tablet scaling. Loaded last so it can raise the floor on text size,
+   restore navigation and enlarge tap targets without touching the desktop layout. */
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+@media(max-width:900px){
+  /* Navigation: a scrollable chip row under the brand instead of hiding it. */
+  .topbar{flex-wrap:wrap;row-gap:6px;padding-top:8px;padding-bottom:8px}
+  .topbar nav{display:flex;order:3;width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px;padding-bottom:2px}
+  .topbar nav::-webkit-scrollbar{display:none}
+  .topbar nav a{flex:none;font-size:.84rem;padding:8px 12px;border:1px solid var(--line);background:#0a1611}
+  .topbar nav a.active-nav{border-color:#2aa877}
+  .sync-pill{display:flex;margin:0;max-width:none;order:2;font-size:.72rem;padding:5px 10px}
+  [id]{scroll-margin-top:118px}
+}
+
+@media(max-width:600px){
+  /* Live status: keep the dot and the short state, drop the long countdown text. */
+  .sync-pill{max-width:46vw}
+
+  /* Readable floor: nothing under ~12px, body copy at ~15px. */
+  body{font-size:15px;line-height:1.55}
+  .eyebrow,.plan-title,.side-title,.tile-label,.readout-note strong,.spot-here strong,.wx-outlook strong,.chain-title,.spot-tag,.thread-meta,.ring-label{font-size:.75rem;letter-spacing:.08em}
+  .demo-badge,.context-badge,.fresh-badge,.source-pill,.scope-badge,.score-pill,.verdict{font-size:.72rem;padding:4px 9px}
+  small,.signal-updated,.privacy-note,.section-intro,.reach-caption,.legend-alt,.wx-legend,.plan-list small,.plan-card>small,.bring-list small,.wx-tile small,.thread-body small,.readout-when,.notification-row small{font-size:.8rem!important;line-height:1.45}
+  .section-intro,.lead,.spot-summary,.readout-note,.spot-here p,.plan-row,.bring-list li,.readout-sub,.public-health-card p,.alert-card p,.weather-warning-card p,.vicinity-card small{font-size:.92rem!important}
+  .context-facts span,.metrics span,.vicinity-card span,.health-precision strong,.health-precision span,.public-health-top span,.alert-top span,.weather-warning-top span,.weather-warning-top small{font-size:.75rem!important}
+  .context-facts strong,.metrics strong{font-size:.95rem}
+  .context-action strong,.provenance-grid span,.scope-chip b{font-size:.75rem!important}
+  .reach-map .you-label{font-size:10px}
+  .thread-body strong,.wx-tile strong,.plan-time b{font-size:1rem}
+  .source-table{font-size:.82rem}
+  .source-table thead th{font-size:.7rem}
+  .chain li a,.chain li b{font-size:.82rem}
+  .chain li em{font-size:.72rem}
+  .layer-chip,.time-chip,.scope-chip{font-size:.85rem;padding:10px 13px;min-height:42px}
+  .mini-action{font-size:.82rem;padding:11px 13px;min-height:44px;align-items:center}
+  .source-link{font-size:.85rem;padding:8px 0;min-height:40px;align-items:center}
+  .wx-tile{padding:12px;min-height:84px}
+  .spotlight h3{font-size:1.25rem}
+  .readout-value strong{font-size:2.4rem}
+
+  /* Inputs: 16px stops iOS zooming on focus; bigger slider thumbs for thumbs. */
+  #location,input,select,textarea{font-size:16px}
+  input[type=range]{height:32px}
+  input[type=range]::-webkit-slider-thumb{width:24px;height:24px}
+  input[type=range]::-moz-range-thumb{width:24px;height:24px}
+  .play-button,.nav-btn{width:44px;height:44px}
+  .play-briefing{min-height:44px}
+  .plan-time{padding:6px 0;min-height:40px}
+
+  /* Story progress bars: thin to look at, tall to tap. */
+  .seg{height:18px;background:transparent;position:relative}
+  .seg::before{content:"";position:absolute;left:0;right:0;top:7px;height:4px;border-radius:999px;background:#1e3229}
+  .seg.done::before{background:#2aa877}
+  .seg.now::before{background:#2c5a46}
+  .seg.now::after{top:7px;bottom:auto;height:4px;border-radius:999px}
+
+  /* Layout: comfortable gutters and single-column cards. */
+  .explorer-main,.explorer-side,.spotlight,.reach-wrap,.plan-card{padding:14px}
+  .wx-tiles{gap:8px}
+  .thread-list{grid-template-columns:1fr}
+  .spot-actions{flex-direction:column;align-items:stretch}
+  .spot-actions .alert-actions{display:grid;grid-template-columns:1fr;gap:8px}
+  .spot-nav{justify-content:space-between}
+  .spot-summary{-webkit-line-clamp:6}
+  .reach-map .pin text{font-size:13px}
+  .reach-map .ring-label{font-size:10px}
+  .reach-map .you-label{font-size:9px}
+}
+
+@media(max-width:380px){
+  .sync-pill{display:none}
+  .wx-tiles{grid-template-columns:1fr 1fr}
+  .readout-value strong{font-size:2.1rem}
+  .layer-chip,.time-chip,.scope-chip{padding:9px 11px}
+}

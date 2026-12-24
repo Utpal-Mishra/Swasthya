@@ -4,7 +4,7 @@ set -euo pipefail
 out="${1:-_site}"
 rm -rf "$out"
 mkdir -p "$out/data"
-cp index.html styles.css page-layout.css public-health.css alerts.css signals.js app.js "$out/"
+cp index.html styles.css page-layout.css public-health.css alerts.css connected.css signals.js weather.js briefing.js app.js "$out/"
 for f in public-health.json ie-wastewater.json weather-alerts.json source-status.json freshness-rules.json; do
   cp "data/$f" "$out/data/"
 done

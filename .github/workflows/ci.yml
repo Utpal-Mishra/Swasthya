@@ -33,6 +33,8 @@ jobs:
         run: |
           node --check signals.js
           node --check app.js
+          node --check weather.js
+          node --check briefing.js
 
       - name: Freshness and matching tests (JavaScript)
         run: node --test tests/*.test.js

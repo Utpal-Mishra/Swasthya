@@ -873,15 +873,20 @@ function renderTimeChips(max) {
   els.hourSlider.value = String(state.wx.offset);
 }
 
+/** Draw the chart at its on-screen width so labels stay readable on phones. */
+function chartWidth() {
+  const w = Math.round(els.wxChart?.parentElement?.clientWidth || 720);
+  return Math.max(300, Math.min(720, w));
+}
 function chartSvg(layer, base, max) {
-  const W_ = 720;
+  const W_ = chartWidth();
   const H = 210;
   const top = 18;
   const bottom = 172;
   const series = seriesFor(layer, layer.key, base, base + max);
   const alt = layer.alt && layer.id !== 'pollen' ? seriesFor(layer, layer.alt, base, base + max) : null;
   const vals = [...series, ...(layer.id === 'temperature' || layer.id === 'wind' ? alt || [] : [])].filter((x) => x != null);
-  if (!vals.length) return `<text x="360" y="105" text-anchor="middle" class="chart-empty">${layer.id === 'pollen' ? 'Pollen is not forecast at this time of year' : 'No forecast available for this layer'}</text>`;
+  if (!vals.length) return `<text x="${W_ / 2}" y="105" text-anchor="middle" class="chart-empty">${layer.id === 'pollen' ? 'Pollen is not forecast at this time of year' : 'No forecast available for this layer'}</text>`;
   let lo = Math.min(...vals);
   let hi = Math.max(...vals);
   if (layer.bars || layer.id === 'uv' || layer.id === 'air' || layer.id === 'pollen') lo = 0;
@@ -925,7 +930,7 @@ function chartSvg(layer, base, max) {
   const sel = Math.min(state.wx.offset, series.length - 1);
   const sv = series[sel];
   const marker = `<line x1="${x(sel)}" x2="${x(sel)}" y1="${top - 6}" y2="${bottom}" class="now-line"/>${sv == null || layer.bars ? '' : `<circle cx="${x(sel)}" cy="${y(sv)}" r="6" class="now-dot" fill="${W.colourFor(layer, sv)}"/>`}`;
-  const axis = `<text x="4" y="${bottom + 18}" class="axis-label">${fmtVal(yMin, layer.digits)}${layer.unit === '%' ? '%' : ''}</text><text x="4" y="${top + 16}" class="axis-label">${fmtVal(yMax, layer.digits)}${layer.unit === '%' ? '%' : ''}</text><text x="716" y="${bottom + 18}" text-anchor="end" class="axis-label">+${max} h</text>`;
+  const axis = `<text x="4" y="${bottom + 18}" class="axis-label">${fmtVal(yMin, layer.digits)}${layer.unit === '%' ? '%' : ''}</text><text x="4" y="${top + 16}" class="axis-label">${fmtVal(yMax, layer.digits)}${layer.unit === '%' ? '%' : ''}</text><text x="${W_ - 4}" y="${bottom + 18}" text-anchor="end" class="axis-label">+${max} h</text>`;
   return `<defs><linearGradient id="wxGrad" x1="0" x2="1" y1="0" y2="0">${stops}</linearGradient></defs>${grid}${body}${marker}${axis}`;
 }
 
@@ -959,6 +964,7 @@ function renderExplorer() {
   const when = state.wx.offset === 0 ? 'Now' : `In ${state.wx.offset} h`;
   els.explorerMeta.textContent = `Model run for ${state.place.split(',')[0]} · ${fmtTime(state.checkedAt || new Date())}`;
   els.wxReadout.innerHTML = `<div class="readout-main"><span class="readout-swatch" style="background:${W.colourFor(layer, v[layer.key])}"></span><div><p class="readout-when">${safeText(when)} · ${safeText(hourLabel(v.time))} · ${weatherIcon(v.weather_code, v.is_day)} ${safeText(weatherLabel(v.weather_code, v.is_day))}</p><p class="readout-value"><strong>${safeText(value)}</strong><span>${safeText(layer.unit)}</span></p><p class="readout-sub">${safeText(layer.label)}${sub ? ` · ${safeText(sub)}` : ''}</p></div></div><p class="readout-note"><strong>For your health</strong>${safeText(W.healthNote(layer.id, v))}</p>`;
+  els.wxChart.setAttribute('viewBox', `0 0 ${chartWidth()} 210`);
   els.wxChart.innerHTML = chartSvg(layer, base, max);
   els.wxChart.setAttribute('aria-label', `${layer.label} over the next ${max} hours`);
   els.wxLegend.innerHTML = `<span>${safeText(layer.label)}${layer.unit ? ` (${safeText(layer.unit)})` : ''}</span><span class="legend-bar" style="background:linear-gradient(90deg,${layer.colours.join(',')})"></span><span class="legend-ends"><b>${layer.scale[0]}</b><b>${layer.scale[1]}+</b></span>${layer.alt && layer.id !== 'pollen' ? `<span class="legend-alt">dashed: ${safeText(layer.id === 'rain' ? 'rain amount' : layer.altLabel)}</span>` : ''}`;
@@ -1517,6 +1523,13 @@ document.querySelector('#briefing').addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') selectStory(state.story.index - 1);
 });
 setInterval(renderSync, 60000);
+let lastChartWidth = 0;
+window.addEventListener('resize', () => {
+  const w = chartWidth();
+  if (w === lastChartWidth) return;
+  lastChartWidth = w;
+  renderExplorer();
+});
 
 (async function init() {
   els.radiusValue.textContent = els.radius.value;

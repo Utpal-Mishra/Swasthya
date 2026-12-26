@@ -1,32 +1,10 @@
 {
-  "generated_at": "2026-12-25T23:52:44Z",
+  "generated_at": "2026-12-26T12:51:04Z",
   "source": "Met Éireann warnings via MeteoAlarm / EUMETNET Atom feed",
   "source_url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland",
   "licence": "MeteoAlarm terms, equivalent to CC BY 4.0",
   "notice": "Official Met Éireann warnings via MeteoAlarm. Each warning keeps its published warning area; a warning for your county is not proof that your exact location is affected.",
   "items": [
-    {
-      "id": "meteoalarm-ie-0ddf4ff587abdd84",
-      "source": "Met Éireann via MeteoAlarm",
-      "source_kind": "official_weather_warning",
-      "country_code": "IE",
-      "title": "Yellow Wind Warning issued for Ireland - From Belfast Lough to Carlingford Lough to Carnsore Point, on the Irish Sea",
-      "event": "Yellow Gale",
-      "hazard": "Gale",
-      "colour": "yellow",
-      "severity": "moderate",
-      "area": "From Belfast Lough to Carlingford Lough to Carnsore Point, on the Irish Sea",
-      "areas": [
-        "From Belfast Lough to Carlingford Lough to Carnsore Point",
-        "on the Irish Sea"
-      ],
-      "issued_at": "2026-12-25T13:07:28Z",
-      "onset": "2026-12-26T02:00:00Z",
-      "expires": "2026-12-26T10:00:00Z",
-      "url": "https://www.met.ie/warnings",
-      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/1c4032e2-399a-43e0-bb34-49bca6c9e229",
-      "geographic_precision": "Official warning area: From Belfast Lough to Carlingford Lough to Carnsore Point, on the Irish Sea"
-    },
     {
       "id": "meteoalarm-ie-aae205d0389bdfda",
       "source": "Met Éireann via MeteoAlarm",

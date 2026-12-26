@@ -1,30 +1,30 @@
 {
-  "generated_at": "2026-12-26T12:51:04Z",
+  "generated_at": "2026-12-26T17:59:51Z",
   "source": "Met Éireann warnings via MeteoAlarm / EUMETNET Atom feed",
   "source_url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland",
   "licence": "MeteoAlarm terms, equivalent to CC BY 4.0",
   "notice": "Official Met Éireann warnings via MeteoAlarm. Each warning keeps its published warning area; a warning for your county is not proof that your exact location is affected.",
   "items": [
     {
-      "id": "meteoalarm-ie-aae205d0389bdfda",
+      "id": "meteoalarm-ie-0a0ec99071b36808",
       "source": "Met Éireann via MeteoAlarm",
       "source_kind": "official_weather_warning",
       "country_code": "IE",
-      "title": "Yellow Wind Warning issued for Ireland - From Erris Head to Bloody Foreland to Fair Head",
+      "title": "Yellow Wind Warning issued for Ireland - From Erris Head to Bloody Foreland to Belfast Lough",
       "event": "Yellow Gale",
       "hazard": "Gale",
       "colour": "yellow",
       "severity": "moderate",
-      "area": "From Erris Head to Bloody Foreland to Fair Head",
+      "area": "From Erris Head to Bloody Foreland to Belfast Lough",
       "areas": [
-        "From Erris Head to Bloody Foreland to Fair Head"
+        "From Erris Head to Bloody Foreland to Belfast Lough"
       ],
-      "issued_at": "2026-12-25T17:10:05Z",
+      "issued_at": "2026-12-26T15:20:26Z",
       "onset": "2026-12-27T11:00:00Z",
-      "expires": "2026-12-27T23:59:00Z",
+      "expires": "2026-12-27T23:00:00Z",
       "url": "https://www.met.ie/warnings",
-      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/907ea226-a961-44f5-952a-1d44ed78ae18",
-      "geographic_precision": "Official warning area: From Erris Head to Bloody Foreland to Fair Head"
+      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/dfa6a39b-8f4c-4c27-9af7-eb1204374c58",
+      "geographic_precision": "Official warning area: From Erris Head to Bloody Foreland to Belfast Lough"
     }
   ]
 }

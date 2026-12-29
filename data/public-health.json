@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T06:15:01Z",
+  "generated_at": "2026-12-29T01:48:45Z",
   "notice": "Country, regional and available local public-health signals are aggregated from official sources. Absence of a matched item does not mean absence of disease. Geographic precision is always shown.",
   "items": [
     {
@@ -468,21 +468,6 @@
       "geographic_precision": "country/region as described in the WHO report",
       "importance": "high",
       "summary": "On 4 November 2026, health authorities in the canton of Ticino, Switzerland, in coordination with federal authorities, reported four locally acquired cases of chikungunya virus disease. These are the first reported locally acquired chikungunya cases in Switzerland. The earliest reported symptom onset was 10 August 2026, although this infection was identified retrospectively and the source of infection could not be identified. All cases were identified in October 2026. None of the affected individuals reported recent travel to areas with known chikungunya virus transmission, and all four resided in the same geographically defined area. All cases had a favourable clinical course, although join"
-    },
-    {
-      "id": "who-2026-DON626",
-      "source": "WHO",
-      "source_kind": "global_outbreak",
-      "title": "Middle East respiratory syndrome (MERS) – Qatar",
-      "published_at": "2026-11-13T19:00:00Z",
-      "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON626",
-      "countries": [
-        "QA"
-      ],
-      "regions": [],
-      "geographic_precision": "country/region as described in the WHO report",
-      "importance": "high",
-      "summary": "On 29 October 2026, the National International Health Regulations (IHR) Focal Point of the State of Qatar notified the World Health Organization (WHO) of two laboratory-confirmed cases of Middle East respiratory syndrome (MERS). The cases were confirmed on 5 and 25 August 2026 and are the first MERS cases reported from Qatar since 2022. MERS is a viral zoonotic infection, principally transmitted to humans through direct or indirect contact with infected dromedary camels. Both patients were men aged over 50 years with underlying medical conditions and occupational exposure to dromedary camels. Both were hospitalized and subsequently discharged in a stable condition. A total of 99 contacts fro"
     },
     {
       "id": "hpsc-summary-report-on-carbapenemase-producing-enterobacterales-cpe-september-2026",

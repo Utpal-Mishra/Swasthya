@@ -1,30 +1,30 @@
 {
-  "generated_at": "2026-12-28T07:58:01Z",
+  "generated_at": "2026-12-29T18:43:57Z",
   "source": "Met Éireann warnings via MeteoAlarm / EUMETNET Atom feed",
   "source_url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland",
   "licence": "MeteoAlarm terms, equivalent to CC BY 4.0",
   "notice": "Official Met Éireann warnings via MeteoAlarm. Each warning keeps its published warning area; a warning for your county is not proof that your exact location is affected.",
   "items": [
     {
-      "id": "meteoalarm-ie-fa95e21a4474e333",
+      "id": "meteoalarm-ie-332a42dea24eca91",
       "source": "Met Éireann via MeteoAlarm",
       "source_kind": "official_weather_warning",
       "country_code": "IE",
-      "title": "Yellow Wind Warning issued for Ireland - From Mizen Head to Erris Head to Fair Head",
+      "title": "Yellow Wind Warning issued for Ireland - From Roche's Point to Slyne Head to Fair Head",
       "event": "Yellow Gale",
       "hazard": "Gale",
       "colour": "yellow",
       "severity": "moderate",
-      "area": "From Mizen Head to Erris Head to Fair Head",
+      "area": "From Roche's Point to Slyne Head to Fair Head",
       "areas": [
-        "From Mizen Head to Erris Head to Fair Head"
+        "From Roche's Point to Slyne Head to Fair Head"
       ],
-      "issued_at": "2026-12-27T22:10:48Z",
+      "issued_at": "2026-12-29T13:57:40Z",
       "onset": "2026-12-29T21:00:00Z",
-      "expires": "2026-12-30T15:00:00Z",
+      "expires": "2026-12-31T15:00:00Z",
       "url": "https://www.met.ie/warnings",
-      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/2cbd1e10-593e-4aed-9c71-3a5301858e1d",
-      "geographic_precision": "Official warning area: From Mizen Head to Erris Head to Fair Head"
+      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/853535d1-c86d-4dfe-8ef5-7fbd8d876457",
+      "geographic_precision": "Official warning area: From Roche's Point to Slyne Head to Fair Head"
     }
   ]
 }

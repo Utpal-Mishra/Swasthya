@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T00:25:21Z",
+  "generated_at": "2026-12-30T07:49:32Z",
   "source": "Met Éireann warnings via MeteoAlarm / EUMETNET Atom feed",
   "source_url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland",
   "licence": "MeteoAlarm terms, equivalent to CC BY 4.0",
@@ -27,25 +27,25 @@
       "geographic_precision": "Official warning area: From Roche's Point to Slyne Head to Fair Head"
     },
     {
-      "id": "meteoalarm-ie-5a978c8cf0b5d6bc",
+      "id": "meteoalarm-ie-02617a3ac3599000",
       "source": "Met Éireann via MeteoAlarm",
       "source_kind": "official_weather_warning",
       "country_code": "IE",
-      "title": "Yellow Wind Warning issued for Ireland - From Dungarvan to Slyne Head to Fair Head",
+      "title": "Yellow Wind Warning issued for Ireland - From Roche's Point to Slyne Head to Fair Head",
       "event": "Yellow Gale",
       "hazard": "Gale",
       "colour": "yellow",
       "severity": "moderate",
-      "area": "From Dungarvan to Slyne Head to Fair Head",
+      "area": "From Roche's Point to Slyne Head to Fair Head",
       "areas": [
-        "From Dungarvan to Slyne Head to Fair Head"
+        "From Roche's Point to Slyne Head to Fair Head"
       ],
-      "issued_at": "2026-12-29T21:42:38Z",
+      "issued_at": "2026-12-30T05:13:29Z",
       "onset": "2026-12-31T00:00:00Z",
       "expires": "2026-12-31T12:00:00Z",
       "url": "https://www.met.ie/warnings",
-      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/bd5a933f-44e4-4f12-9332-5017b38e3fce",
-      "geographic_precision": "Official warning area: From Dungarvan to Slyne Head to Fair Head"
+      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/96a0a52d-4e5c-4e9a-8b48-789a591b388d",
+      "geographic_precision": "Official warning area: From Roche's Point to Slyne Head to Fair Head"
     },
     {
       "id": "meteoalarm-ie-2bbace830f0e9d35",

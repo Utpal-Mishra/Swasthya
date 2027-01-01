@@ -1,8 +1,51 @@
 {
-  "generated_at": "2027-01-01T08:04:14Z",
+  "generated_at": "2027-01-01T16:35:40Z",
   "source": "Met Éireann warnings via MeteoAlarm / EUMETNET Atom feed",
   "source_url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland",
   "licence": "MeteoAlarm terms, equivalent to CC BY 4.0",
   "notice": "Official Met Éireann warnings via MeteoAlarm. Each warning keeps its published warning area; a warning for your county is not proof that your exact location is affected.",
-  "items": []
+  "items": [
+    {
+      "id": "meteoalarm-ie-7d1f37b4daa2b698",
+      "source": "Met Éireann via MeteoAlarm",
+      "source_kind": "official_weather_warning",
+      "country_code": "IE",
+      "title": "Yellow Wind Warning issued for Ireland - From Loop Head to Erris Head to Malin Head",
+      "event": "Yellow Gale",
+      "hazard": "Gale",
+      "colour": "yellow",
+      "severity": "moderate",
+      "area": "From Loop Head to Erris Head to Malin Head",
+      "areas": [
+        "From Loop Head to Erris Head to Malin Head"
+      ],
+      "issued_at": "2027-01-01T11:43:05Z",
+      "onset": "2027-01-02T01:00:00Z",
+      "expires": "2027-01-02T07:00:00Z",
+      "url": "https://www.met.ie/warnings",
+      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/015aa788-99a4-47b1-88d5-3a34cf6f343c",
+      "geographic_precision": "Official warning area: From Loop Head to Erris Head to Malin Head"
+    },
+    {
+      "id": "meteoalarm-ie-ecad5aa5dde10730",
+      "source": "Met Éireann via MeteoAlarm",
+      "source_kind": "official_weather_warning",
+      "country_code": "IE",
+      "title": "Yellow Advisory Warning issued for Ireland - Ireland",
+      "event": "Advisory",
+      "hazard": "Advisory",
+      "colour": "unknown",
+      "severity": "moderate",
+      "area": "Ireland",
+      "areas": [
+        "Ireland"
+      ],
+      "issued_at": "2027-01-01T14:48:47Z",
+      "onset": "2027-01-01T14:48:47Z",
+      "expires": "2027-01-04T06:00:00Z",
+      "url": "https://www.met.ie/warnings",
+      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/60c758a2-2d7f-4cd0-98c6-83880082cfbf",
+      "geographic_precision": "Official warning area: Ireland"
+    }
+  ]
 }

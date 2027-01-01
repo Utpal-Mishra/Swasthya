@@ -1,78 +1,8 @@
 {
-  "generated_at": "2026-12-31T18:36:57Z",
+  "generated_at": "2027-01-01T08:04:14Z",
   "source": "Met Éireann warnings via MeteoAlarm / EUMETNET Atom feed",
   "source_url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland",
   "licence": "MeteoAlarm terms, equivalent to CC BY 4.0",
   "notice": "Official Met Éireann warnings via MeteoAlarm. Each warning keeps its published warning area; a warning for your county is not proof that your exact location is affected.",
-  "items": [
-    {
-      "id": "meteoalarm-ie-f444ffe1bac50972",
-      "source": "Met Éireann via MeteoAlarm",
-      "source_kind": "official_weather_warning",
-      "country_code": "IE",
-      "title": "Yellow Wind Warning issued for Ireland - From Hook Head to Roche's Point to Loop Head",
-      "event": "Yellow Gale",
-      "hazard": "Gale",
-      "colour": "yellow",
-      "severity": "moderate",
-      "area": "From Hook Head to Roche's Point to Loop Head",
-      "areas": [
-        "From Hook Head to Roche's Point to Loop Head"
-      ],
-      "issued_at": "2026-12-30T23:15:07Z",
-      "onset": "2026-12-31T23:00:00Z",
-      "expires": "2027-01-01T08:00:00Z",
-      "url": "https://www.met.ie/warnings",
-      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/a25c8e22-0ca2-40bc-ab1a-972a05c22ce1",
-      "geographic_precision": "Official warning area: From Hook Head to Roche's Point to Loop Head"
-    },
-    {
-      "id": "meteoalarm-ie-1a174ac28242ca18",
-      "source": "Met Éireann via MeteoAlarm",
-      "source_kind": "official_weather_warning",
-      "country_code": "IE",
-      "title": "Yellow Snow-ice Warning issued for Ireland - Cork, Limerick, Tipperary, Waterford",
-      "event": "Yellow Snow-Ice",
-      "hazard": "Snow-Ice",
-      "colour": "yellow",
-      "severity": "moderate",
-      "area": "Cork, Limerick, Tipperary, Waterford",
-      "areas": [
-        "Cork",
-        "Limerick",
-        "Tipperary",
-        "Waterford"
-      ],
-      "issued_at": "2026-12-31T10:50:04Z",
-      "onset": "2027-01-01T03:00:00Z",
-      "expires": "2027-01-01T08:00:00Z",
-      "url": "https://www.met.ie/warnings",
-      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/75067174-0e4d-4737-9a83-22db8f4d6fce",
-      "geographic_precision": "Official warning area: Cork, Limerick, Tipperary, Waterford"
-    },
-    {
-      "id": "meteoalarm-ie-d6eb291cdb1b3f91",
-      "source": "Met Éireann via MeteoAlarm",
-      "source_kind": "official_weather_warning",
-      "country_code": "IE",
-      "title": "Yellow Snow-ice Warning issued for Ireland - Cork, Limerick, Tipperary, Waterford",
-      "event": "Yellow Snow-Ice",
-      "hazard": "Snow-Ice",
-      "colour": "yellow",
-      "severity": "moderate",
-      "area": "Cork, Limerick, Tipperary, Waterford",
-      "areas": [
-        "Cork",
-        "Limerick",
-        "Tipperary",
-        "Waterford"
-      ],
-      "issued_at": "2026-12-31T10:50:04Z",
-      "onset": "2027-01-01T03:00:00Z",
-      "expires": "2027-01-01T08:00:00Z",
-      "url": "https://www.met.ie/warnings",
-      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/4da059ae-33e9-48dd-a689-e13128c5d608",
-      "geographic_precision": "Official warning area: Cork, Limerick, Tipperary, Waterford"
-    }
-  ]
+  "items": []
 }

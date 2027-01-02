@@ -1,31 +1,10 @@
 {
-  "generated_at": "2027-01-02T03:19:49Z",
+  "generated_at": "2027-01-02T11:18:50Z",
   "source": "Met Éireann warnings via MeteoAlarm / EUMETNET Atom feed",
   "source_url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland",
   "licence": "MeteoAlarm terms, equivalent to CC BY 4.0",
   "notice": "Official Met Éireann warnings via MeteoAlarm. Each warning keeps its published warning area; a warning for your county is not proof that your exact location is affected.",
   "items": [
-    {
-      "id": "meteoalarm-ie-667ac26f9a7587f1",
-      "source": "Met Éireann via MeteoAlarm",
-      "source_kind": "official_weather_warning",
-      "country_code": "IE",
-      "title": "Yellow Wind Warning issued for Ireland - From Valentia to Erris Head to Malin Head",
-      "event": "Yellow Gale",
-      "hazard": "Gale",
-      "colour": "yellow",
-      "severity": "moderate",
-      "area": "From Valentia to Erris Head to Malin Head",
-      "areas": [
-        "From Valentia to Erris Head to Malin Head"
-      ],
-      "issued_at": "2027-01-01T23:34:21Z",
-      "onset": "2027-01-02T01:00:00Z",
-      "expires": "2027-01-02T08:00:00Z",
-      "url": "https://www.met.ie/warnings",
-      "cap_url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-ireland/fdfa36fd-12aa-4351-a588-8aaa4be6133e",
-      "geographic_precision": "Official warning area: From Valentia to Erris Head to Malin Head"
-    },
     {
       "id": "meteoalarm-ie-ecad5aa5dde10730",
       "source": "Met Éireann via MeteoAlarm",
